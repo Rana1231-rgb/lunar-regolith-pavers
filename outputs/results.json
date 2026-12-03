@@ -1,0 +1,451 @@
+{
+ "fe_over_hand": {
+  "Simply supported plate, centre deflection": 0.9981,
+  "Simply supported plate, centre stress": 0.9931,
+  "Point load on plate on springs (Hertz)": 1.0043,
+  "Half-loaded paver, lift-off bending": 0.9678,
+  "Paver bridging a void, beam formula": 0.9922,
+  "Two blocks, load passed across the joint": 1.0057
+ },
+ "void_coefficients": {
+  "none": {
+   "c_slab": 0.7163243140200708,
+   "c_slab_min": 0.7140657047272045,
+   "c_v": 0.0,
+   "c_v_min": 0.0
+  },
+  "two-way": {
+   "c_slab": 0.41369095668129485,
+   "c_slab_min": 0.36918292688223286,
+   "c_v": 0.5264922084839482,
+   "c_v_min": 0.2792554712775007
+  },
+  "one-way": {
+   "c_slab": 0.7442814795478603,
+   "c_slab_min": 0.7272271589522824,
+   "c_v": 1.7363568167291208,
+   "c_v_min": 1.5927921735516972
+  }
+ },
+ "scenarios_not_converged": [
+  "LM/one-way/75mm",
+  "HEAVY/one-way/75mm"
+ ],
+ "hand_void_coefficient": 0.75,
+ "loads": {
+  "LM": {
+   "force_kN": 57.4,
+   "diameter_m": 0.94,
+   "pressure_kPa": 82.7,
+   "settlement_compacted_mm": 38.2,
+   "settlement_undisturbed_mm": 103.4,
+   "bearing_sf": 72.5
+  },
+  "HEAVY": {
+   "force_kN": 107.0,
+   "diameter_m": 1.0,
+   "pressure_kPa": 136.2,
+   "settlement_compacted_mm": 62.9,
+   "settlement_undisturbed_mm": 170.3,
+   "bearing_sf": 44.0
+  }
+ },
+ "stiffness_ratio_L_over_l": 0.398,
+ "scenario_rows_50mm_heavy": [
+  {
+   "load": "HEAVY",
+   "joint": "none",
+   "thickness_mm": 50.0,
+   "footpad_pressure_kPa": 136.2,
+   "settlement_mm": 62.9,
+   "edge_bending_MPa": 0.145,
+   "step_at_joint_mm": 62.9,
+   "void_bending_MPa": 2.5,
+   "void_load_shed_pct": 0.0,
+   "peak_joint_shear_kN_m": 0.0,
+   "allowable_bending_MPa": 10.0,
+   "all_converged": true
+  },
+  {
+   "load": "HEAVY",
+   "joint": "two-way",
+   "thickness_mm": 50.0,
+   "footpad_pressure_kPa": 136.2,
+   "settlement_mm": 62.9,
+   "edge_bending_MPa": 0.228,
+   "step_at_joint_mm": 0.0,
+   "void_bending_MPa": 1.3,
+   "void_load_shed_pct": 82.2,
+   "peak_joint_shear_kN_m": 18.4,
+   "allowable_bending_MPa": 10.0,
+   "all_converged": true
+  },
+  {
+   "load": "HEAVY",
+   "joint": "one-way",
+   "thickness_mm": 50.0,
+   "footpad_pressure_kPa": 136.2,
+   "settlement_mm": 62.9,
+   "edge_bending_MPa": 0.254,
+   "step_at_joint_mm": 0.0,
+   "void_bending_MPa": 2.61,
+   "void_load_shed_pct": 81.9,
+   "peak_joint_shear_kN_m": 83.4,
+   "allowable_bending_MPa": 10.0,
+   "all_converged": true
+  }
+ ],
+ "thermal_zones_p20_50mm_10s": [
+  {
+   "radius_m": 0.7,
+   "gas_C": 3400.0,
+   "cold_flux_MW_m2": 19.88,
+   "duration_s": 10.0,
+   "stiffness": "E_low",
+   "peak_surface_C": 2639,
+   "softens": true,
+   "time_to_soften_s": 0.0113,
+   "softened_depth_mm": 2.68,
+   "heated_depth_mm": 6.3,
+   "peak_tension_MPa": 17.3,
+   "peak_compression_MPa": 114.3,
+   "sf_tension": 0.87,
+   "sf_compression": 0.46
+  },
+  {
+   "radius_m": 0.7,
+   "gas_C": 3400.0,
+   "cold_flux_MW_m2": 19.88,
+   "duration_s": 10.0,
+   "stiffness": "E_high",
+   "peak_surface_C": 2639,
+   "softens": true,
+   "time_to_soften_s": 0.0113,
+   "softened_depth_mm": 2.68,
+   "heated_depth_mm": 6.3,
+   "peak_tension_MPa": 158.6,
+   "peak_compression_MPa": 1046.9,
+   "sf_tension": 0.09,
+   "sf_compression": 0.05
+  },
+  {
+   "radius_m": 1.0,
+   "gas_C": 2100.0,
+   "cold_flux_MW_m2": 12.33,
+   "duration_s": 10.0,
+   "stiffness": "E_low",
+   "peak_surface_C": 1836,
+   "softens": true,
+   "time_to_soften_s": 0.0522,
+   "softened_depth_mm": 1.59,
+   "heated_depth_mm": 5.7,
+   "peak_tension_MPa": 12.1,
+   "peak_compression_MPa": 78.6,
+   "sf_tension": 1.25,
+   "sf_compression": 0.67
+  },
+  {
+   "radius_m": 1.0,
+   "gas_C": 2100.0,
+   "cold_flux_MW_m2": 12.33,
+   "duration_s": 10.0,
+   "stiffness": "E_high",
+   "peak_surface_C": 1836,
+   "softens": true,
+   "time_to_soften_s": 0.0522,
+   "softened_depth_mm": 1.59,
+   "heated_depth_mm": 5.7,
+   "peak_tension_MPa": 110.5,
+   "peak_compression_MPa": 719.9,
+   "sf_tension": 0.14,
+   "sf_compression": 0.07
+  },
+  {
+   "radius_m": 1.3,
+   "gas_C": 1200.0,
+   "cold_flux_MW_m2": 7.1,
+   "duration_s": 10.0,
+   "stiffness": "E_low",
+   "peak_surface_C": 1112,
+   "softens": true,
+   "time_to_soften_s": 5.3804,
+   "softened_depth_mm": 0.07,
+   "heated_depth_mm": 5.7,
+   "peak_tension_MPa": 7.4,
+   "peak_compression_MPa": 47.5,
+   "sf_tension": 2.04,
+   "sf_compression": 1.11
+  },
+  {
+   "radius_m": 1.3,
+   "gas_C": 1200.0,
+   "cold_flux_MW_m2": 7.1,
+   "duration_s": 10.0,
+   "stiffness": "E_high",
+   "peak_surface_C": 1112,
+   "softens": true,
+   "time_to_soften_s": 5.3804,
+   "softened_depth_mm": 0.07,
+   "heated_depth_mm": 5.7,
+   "peak_tension_MPa": 67.6,
+   "peak_compression_MPa": 435.6,
+   "sf_tension": 0.22,
+   "sf_compression": 0.12
+  },
+  {
+   "radius_m": 1.7,
+   "gas_C": 800.0,
+   "cold_flux_MW_m2": 4.78,
+   "duration_s": 10.0,
+   "stiffness": "E_low",
+   "peak_surface_C": 753,
+   "softens": false,
+   "time_to_soften_s": null,
+   "softened_depth_mm": 0.0,
+   "heated_depth_mm": 5.7,
+   "peak_tension_MPa": 5.1,
+   "peak_compression_MPa": 32.4,
+   "sf_tension": 2.97,
+   "sf_compression": 1.63
+  },
+  {
+   "radius_m": 1.7,
+   "gas_C": 800.0,
+   "cold_flux_MW_m2": 4.78,
+   "duration_s": 10.0,
+   "stiffness": "E_high",
+   "peak_surface_C": 753,
+   "softens": false,
+   "time_to_soften_s": null,
+   "softened_depth_mm": 0.0,
+   "heated_depth_mm": 5.7,
+   "peak_tension_MPa": 46.4,
+   "peak_compression_MPa": 296.7,
+   "sf_tension": 0.32,
+   "sf_compression": 0.18
+  }
+ ],
+ "corner_2d": {
+  "point_mm": [
+   3,
+   3
+  ],
+  "T_open_joint_C": 460,
+  "T_closed_joint_C": 276,
+  "note": "temperature 3 mm in from both faces after 10 s, 1.7 m zone, 20 % porosity"
+ },
+ "core_softening_p20": [
+  {
+   "cold_flux_MW_m2": 12.55,
+   "time_to_soften_model_ms": 28.57,
+   "time_to_soften_hand_constant_flux_ms": 14.43,
+   "softened_depth_after_10s_mm": 2.42
+  },
+  {
+   "cold_flux_MW_m2": 21.52,
+   "time_to_soften_model_ms": 10.32,
+   "time_to_soften_hand_constant_flux_ms": 4.91,
+   "softened_depth_after_10s_mm": 2.68
+  }
+ ],
+ "duration_sensitivity_r1.7_p20_50mm": [
+  {
+   "duration_s": 2.0,
+   "heated_depth_mm": 2.8,
+   "sf_tension_low_E": 5.8,
+   "sf_tension_high_E": 0.63,
+   "sf_compression_low_E": 1.63,
+   "sf_compression_high_E": 0.18
+  },
+  {
+   "duration_s": 10.0,
+   "heated_depth_mm": 5.7,
+   "sf_tension_low_E": 2.96,
+   "sf_tension_high_E": 0.32,
+   "sf_compression_low_E": 1.63,
+   "sf_compression_high_E": 0.18
+  },
+  {
+   "duration_s": 60.0,
+   "heated_depth_mm": 15.1,
+   "sf_tension_low_E": 2.09,
+   "sf_tension_high_E": 0.23,
+   "sf_compression_low_E": 1.63,
+   "sf_compression_high_E": 0.18
+  }
+ ],
+ "restrained_slab_surface_MPa_high_E": 347,
+ "critical_porosity": [
+  {
+   "family": "hex_tg",
+   "load": "LM",
+   "fails_above_pct_t25mm_lower": 38.2,
+   "fails_above_pct_t25mm_central": null,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  },
+  {
+   "family": "hex_tg",
+   "load": "HEAVY",
+   "fails_above_pct_t25mm_lower": 28.5,
+   "fails_above_pct_t25mm_central": 34.8,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  },
+  {
+   "family": "square_tg",
+   "load": "LM",
+   "fails_above_pct_t25mm_lower": null,
+   "fails_above_pct_t25mm_central": null,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  },
+  {
+   "family": "square_tg",
+   "load": "HEAVY",
+   "fails_above_pct_t25mm_lower": 31.3,
+   "fails_above_pct_t25mm_central": 37.6,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  },
+  {
+   "family": "topological",
+   "load": "LM",
+   "fails_above_pct_t25mm_lower": 29.6,
+   "fails_above_pct_t25mm_central": 35.9,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  },
+  {
+   "family": "topological",
+   "load": "HEAVY",
+   "fails_above_pct_t25mm_lower": 19.9,
+   "fails_above_pct_t25mm_central": 26.2,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  },
+  {
+   "family": "dovetail",
+   "load": "LM",
+   "fails_above_pct_t25mm_lower": 30.3,
+   "fails_above_pct_t25mm_central": 36.6,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  },
+  {
+   "family": "dovetail",
+   "load": "HEAVY",
+   "fails_above_pct_t25mm_lower": 20.6,
+   "fails_above_pct_t25mm_central": 26.9,
+   "fails_above_pct_t50mm_lower": null,
+   "fails_above_pct_t50mm_central": null,
+   "fails_above_pct_t76mm_lower": null,
+   "fails_above_pct_t76mm_central": null
+  }
+ ],
+ "thermal_porosity_rows": [
+  {
+   "porosity_pct": 0.0,
+   "sf_tension_low_E": 2.59,
+   "sf_tension_high_E": 0.28,
+   "sf_compression_low_E": 1.42,
+   "sf_compression_high_E": 0.16
+  },
+  {
+   "porosity_pct": 10.0,
+   "sf_tension_low_E": 2.77,
+   "sf_tension_high_E": 0.3,
+   "sf_compression_low_E": 1.52,
+   "sf_compression_high_E": 0.17
+  },
+  {
+   "porosity_pct": 20.0,
+   "sf_tension_low_E": 2.96,
+   "sf_tension_high_E": 0.32,
+   "sf_compression_low_E": 1.63,
+   "sf_compression_high_E": 0.18
+  },
+  {
+   "porosity_pct": 30.0,
+   "sf_tension_low_E": 3.16,
+   "sf_tension_high_E": 0.35,
+   "sf_compression_low_E": 1.75,
+   "sf_compression_high_E": 0.19
+  },
+  {
+   "porosity_pct": 40.0,
+   "sf_tension_low_E": 3.36,
+   "sf_tension_high_E": 0.37,
+   "sf_compression_low_E": 1.89,
+   "sf_compression_high_E": 0.21
+  }
+ ],
+ "min_thickness_50t_lower_mm": {
+  "hex_tg": {
+   "5%": 13.7,
+   "10%": 15.6,
+   "20%": 20.1,
+   "30%": 26.0,
+   "40%": 36.2
+  },
+  "square_tg": {
+   "5%": 12.7,
+   "10%": 14.5,
+   "20%": 18.7,
+   "30%": 24.2,
+   "40%": 33.7
+  },
+  "topological": {
+   "5%": 17.1,
+   "10%": 19.4,
+   "20%": 25.1,
+   "30%": 32.5,
+   "40%": 42.0
+  },
+  "dovetail": {
+   "5%": 16.8,
+   "10%": 19.1,
+   "20%": 24.6,
+   "30%": 31.9,
+   "40%": 41.2
+  }
+ },
+ "min_thickness_governed_by": {
+  "hex_tg": {
+   "5%": "slab",
+   "20%": "slab",
+   "40%": "key"
+  },
+  "square_tg": {
+   "5%": "slab",
+   "20%": "slab",
+   "40%": "key"
+  },
+  "topological": {
+   "5%": "slab",
+   "20%": "slab",
+   "40%": "slab"
+  },
+  "dovetail": {
+   "5%": "slab",
+   "20%": "slab",
+   "40%": "slab"
+  }
+ },
+ "thermal_E0_limit_GPa": 10.9,
+ "thermal_alpha_limit_at_high_E_per_K": 1.3e-06
+}
