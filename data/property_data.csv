@@ -1,0 +1,31 @@
+property,porosity_pct,value,unit,sd,simulant,process,source_key,status,in_fit,note
+compressive,1.44,202.3,MPa,49,JSC-1A <212 um,pressed and sintered 1120 C 15 min air,Indyk2015,FT,1,group mean n=8; Table 5-1
+compressive,11.78,84.3,MPa,37,JSC-1A >212 um,pressed and sintered 1120 C 15 min air,Indyk2015,FT,1,group mean n=8; Table 5-1
+compressive,0.41,232,MPa,43.7,JSC-1A mix,pressed and sintered,Gualtieri2015,SEC,1,as tabulated in Indyk2015 Table 4-15; original not read
+compressive,8.44,103.2,MPa,26.7,JSC-1A mix,pressed and sintered,Gualtieri2015,SEC,1,as tabulated in Indyk2015 Table 4-15; original not read
+compressive,4.5,180.5,MPa,9.5,CUG-1A,melted 1200 C 2 h vacuum,Liu2024,FT,1,Table 2
+compressive,29.3,80.2,MPa,10.8,CUG-1A,spark plasma sintered 800 C,Liu2024,FT,1,Table 2
+compressive,1.4,210.5,MPa,12.7,CUG-1A,spark plasma sintered 900 C,Liu2024,FT,1,Table 2
+compressive,0.3,370.2,MPa,22.3,CUG-1A,spark plasma sintered 1000 C,Liu2024,FT,1,Table 2
+compressive,4.8,93.97,MPa,55.88,EAC-1A,CO2 laser melted,Gines2023a,FT-m,1,10 cubes; range 56.19 to 216.29; porosity calculated by authors
+compressive,24.2,33.9,MPa,,Exolith LMS,pressed and sintered 1150 C 1 h,Gupta2024,FT-m,1,porosity-strength pairing approximate (preprint)
+compressive,37,31.4,MPa,,NU-LHT-2M,laser powder bed fusion 50 W,Caprio2020,SEC,1,via Azami2024 review; original not read
+compressive,40,50.71,MPa,,HIT-L-1,laser powder bed fusion + thermal post-treatment,Wang2023,SEC,1,via Azami2024 review; glass-ceramic; original not read
+compressive,44,0.2,MPa,0.04,JSC-1A,laser powder bed fusion 50 W,Goulas2019,FT,0,range end only: paper gives 0.2 to 4.2 MPa over 44 to 49 % porosity; pairs not tabulated
+compressive,49,4.2,MPa,0.1,JSC-1A,laser powder bed fusion 50 W,Goulas2019,FT,0,range end only: which porosity goes with which strength is not tabulated
+flexural,4.5,35.3,MPa,12.5,CUG-1A,melted 1200 C 2 h vacuum,Liu2024,FT,1,3-point; 25x5x5 mm; n=6
+flexural,29.3,13.5,MPa,6.8,CUG-1A,spark plasma sintered 800 C,Liu2024,FT,1,3-point
+flexural,1.4,48.1,MPa,15.3,CUG-1A,spark plasma sintered 900 C,Liu2024,FT,1,3-point
+flexural,0.3,81.4,MPa,17.6,CUG-1A,spark plasma sintered 1000 C,Liu2024,FT,1,3-point
+flexural,5,3.5,MPa,,CSM-LHT-1,solar powder bed fusion,Carter2023,SEC,0,via Azami2024 review; "95 % density"; shown as a low outlier
+modulus,1.44,8.358,GPa,0.748,JSC-1A <212 um,pressed and sintered 1120 C,Indyk2015,FT,1,crosshead compression slope; no extensometer
+modulus,11.78,5.475,GPa,0.782,JSC-1A >212 um,pressed and sintered 1120 C,Indyk2015,FT,1,crosshead compression slope; no extensometer
+modulus,0.41,10.9,GPa,1.89,JSC-1A mix,pressed and sintered,Gualtieri2015,SEC,1,as tabulated in Indyk2015 Table 4-15
+modulus,8.44,5.98,GPa,0.71,JSC-1A mix,pressed and sintered,Gualtieri2015,SEC,1,as tabulated in Indyk2015 Table 4-15
+modulus,5,10.3,GPa,,CSM-LHT-1,solar powder bed fusion,Carter2023,SEC,0,via Azami2024 review; "95 % density"
+modulus,44,0.0417,GPa,0.0067,JSC-1A,laser powder bed fusion 50 W,Goulas2019,FT,0,range end only (41.7 to 287.3 MPa over 44 to 49 % porosity)
+modulus,49,0.2873,GPa,0.0064,JSC-1A,laser powder bed fusion 50 W,Goulas2019,FT,0,range end only
+conductivity,20.0,1.10,W/m/K,,JSC-2A,laser melted (2.32 g/cm3),Fateri2019,FT,1,25 C under vacuum; porosity = 1 - 2.32/2.90
+conductivity,45.9,0.55,W/m/K,,JSC-2A,solar sintered (1.57 g/cm3),Fateri2019,FT,1,25 C under vacuum; porosity = 1 - 1.57/2.90
+conductivity,0.3,2.65,W/m/K,,CUG-1A,spark plasma sintered 1000 C,Liu2024,FT,0,at 1073 K (paper is inconsistent: conclusions say 1273 K)
+conductivity,4.5,1.6,W/m/K,,CUG-1A,melted 1200 C,Liu2024,FT,0,at 1073 K

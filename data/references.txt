@@ -1,0 +1,79 @@
+References for data/property_data.csv and the constants in pavers/.
+The key in square brackets is the source_key used in the CSV.
+All values are for regolith simulants made on Earth. Nothing was measured for this project.
+
+Status column in property_data.csv:
+  FT    read in the full text
+  FT-m  full text, values still to be re-checked against the tables
+  SEC   quoted in a second paper (the review it came from is listed)
+  ABS   abstract only
+
+
+MATERIAL
+
+[Azami2024] Azami M., Kazemi Z., Moazen S., Dube M., Potvin M.-J., Skonieczny K. (2024). A comprehensive review of lunar-based manufacturing and construction. arXiv:2408.05823.
+
+[Caprio2020] Caprio L., Demir A.G., Previtali B., Colosimo B.M. (2020). Determining the feasible conditions for processing lunar regolith simulant via laser powder bed fusion. Additive Manufacturing 32, 101029. doi:10.1016/j.addma.2019.101029. (via Azami2024)
+
+[Carter2023] Carter et al. (2023). Solar powder bed fusion of CSM-LHT-1. Space Resources Roundtable. (via Azami2024)
+
+[Fateri2019] Fateri M., Sottong R., Kolbe M., Gamer J., Sperl M., Cowley A. (2019). Thermal properties of processed lunar regolith simulant. International Journal of Applied Ceramic Technology 16(6), 2419-2428. doi:10.1111/ijac.13267.
+
+[Gaier] Gaier J.R., Street K.W., Gustafson R.J. Measurement of the solar absorptance and thermal emittance of lunar simulants. NASA NTRS 20100025839.
+
+[Gines2023a] Gines-Palomares J.-C., Fateri M., Kalhofer E., Schubert T., Meyer L., Kolsch N., Brandic Lipinska M., Davenport R., Imhof B., Waclavicek R., Sperl M., Makaya A., Gunster J. (2023). Laser melting manufacturing of large elements of lunar regolith simulant for paving on the Moon. Scientific Reports 13, 15593. doi:10.1038/s41598-023-42008-1.
+
+[Gines2023b] Gines-Palomares J.-C., Fateri M., Schubert T., de Peindray d'Ambelle L., Simon S., Gluth G.J.G., Gunster J., Zocca A. (2023). Material aspects of sintering of EAC-1A lunar regolith simulant. Scientific Reports 13, 23053. doi:10.1038/s41598-023-50391-y.
+
+[Goulas2019] Goulas A., Binner J.G.P., Engstrom D.S., Harris R.A., Friel R.J. (2019). Mechanical behaviour of additively manufactured lunar regolith simulant components. Proc. IMechE Part L 233(8), 1629-1644. doi:10.1177/1464420718777932.
+
+[Gualtieri2015] Gualtieri T., Bandyopadhyay A. (2015). Compressive deformation of porous lunar regolith. Materials Letters 143, 276-278. doi:10.1016/j.matlet.2014.11.153. (values from Indyk2015, Table 4-15)
+
+[Gupta2024] Gupta N., Dawara V., Kumar A., Viswanathan K. (2024). Synthetic space bricks from lunar and Martian regolith via sintering. Advances in Space Research 74(8), 3902-3915. doi:10.1016/j.asr.2024.06.045. arXiv:2308.14331.
+
+[Indyk2015] Indyk S.J. (2015). Structural members produced from unrefined lunar regolith, a structural assessment. MS thesis, Rutgers University. Journal version: Indyk S.J., Benaroya H. (2017), Acta Astronautica 140, 517-536, doi:10.1016/j.actaastro.2017.09.018. Thesis table values used.
+
+[Kim2021] Kim Y.-J., Ryu B.H., Jin H., Lee J., Shin H.-S. (2021). Microstructural, mechanical, and thermal properties of microwave-sintered KLS-1 lunar regolith simulant. Ceramics International 47(19), 26891-26897. doi:10.1016/j.ceramint.2021.06.098.
+
+[Liu2024] Liu Y., Zhang X., Chen X., Wang C., Yu Y., Jia Y., Yao W. (2024). Boosting the mechanical and thermal properties of CUG-1A lunar regolith simulant by spark plasma sintering. Crystals 14(12), 1022. doi:10.3390/cryst14121022.
+
+[Wang2023] Wang R., Qiao G., Song G. (2023). Additive manufacturing by laser powder bed fusion and thermal post-treatment of the lunar-regolith-based glass-ceramics for in-situ resource utilization. Construction and Building Materials 392, 132051. doi:10.1016/j.conbuildmat.2023.132051. (via Azami2024)
+
+
+LOADS, PLUME AND GROUND
+
+[Ali2026] Ali R.M., Slagle A.C., Mordasiewicz A., Orphee J., McDonough P.J. (2026). Apollo 11 Lunar Module touchdown dynamics reconstruction. AAS-26-167. NASA NTRS 20260001760.
+
+[Dyskin2001] Dyskin A.V., Estrin Y., Kanel-Belov A.J., Pasternak E. (2001). A new concept in design of materials and structures: assemblies of interlocked tetrahedron-shaped elements. Scripta Materialia 44, 2689-2694. doi:10.1016/S1359-6462(01)00968-X.
+
+[Firefly] Firefly Aerospace. Blue Ghost lander. fireflyspace.com/blue-ghost (accessed 30 Nov 2026).
+
+[Gelino2022] Gelino N.J., Mueller R.P., Sibille L., Dixon K.L., Gleeson J., Buckles B. (2022). In-situ lunar launch and landing pad construction with regolith-thermoset polymer composite materials. ASCE Earth and Space 2022. NASA NTRS 20220000334.
+
+[Hayne2017] Hayne P.O. et al. (2017). Global regolith thermophysical properties of the Moon from the Diviner Lunar Radiometer Experiment. JGR Planets 122(12), 2371-2400. arXiv:1711.00977.
+
+[Iantaffi2025] Iantaffi C., Leung C.L.A., Maddison G., Bele E., Hocine S., Snell R., Rack A., Meisnar M., Rohr T., Todd I., Lee P.D. (2025). Laser additive manufacturing of lunar regolith simulant: new insights from in situ synchrotron X-ray imaging. Additive Manufacturing 101, 104711. doi:10.1016/j.addma.2025.104711.
+
+[Jehn2025] Jehn I.E., Dreyer C.B. (2025). A design methodology for flat slab lunar landing and launch pad systems. Acta Astronautica 231, 175-192. doi:10.1016/j.actaastro.2025.02.046. (via Mount2025)
+
+[Marichalar2010] Marichalar J., Prisbell A., Lumpkin F., LeBeau G. (2010). Study of plume impingement effects in the lunar lander environment. NASA NTRS 20100005366.
+
+[Metzger2022] Metzger P.T., Autry G.W. (2022). The cost of lunar landing pads with a trade study of construction methods. arXiv:2205.00378.
+
+[Mishra2021] Mishra S.K., Prasad K.D., Nath P., Agarwal D., Kumar S.S., Bhardwaj A. (2021). Effect of lunar landing on its surface, surrounding environment and hardware: a numerical perspective. Planetary and Space Science 211, 105398. (via Mount2025)
+
+[Mount2025] Mount E.M., Hollister M., McNichol C., Dyke S.J., Ramirez J., Sharma A., Bobet A. (2025). Lunar landing and launching pad design considerations using ISRU materials. Acta Astronautica. doi:10.1016/j.actaastro.2025.11.071. Plume heat flux and pressure, 50t lander load case, subgrade modulus.
+
+[Mueller2021] Mueller R.P., Gelino N.J., Sibille L., Dixon K.L., Vu B.T., Kuhns M. (2021). Large vehicle lunar landing surface interaction and in-situ resource based risk mitigation: landing and launch pads. AIAA ASCEND 2021. NASA NTRS 20210022503.
+
+[NASA2024] NASA (2024). Lunar Mobility Drivers and Needs. Moon to Mars Architecture white paper.
+
+[Rogers1972] Rogers W.F. (1972). Apollo Experience Report: Lunar Module Landing Gear Subsystem. NASA TN D-6850.
+
+[Sourcebook] Carrier W.D., Olhoeft G.R., Mendell W. (1991). Physical properties of the lunar surface. Chapter 9 in Heiken G., Vaniman D., French B. (eds), Lunar Sourcebook. Cambridge University Press.
+
+
+TEXTBOOKS USED FOR THE CHECKS IN tests/
+
+Timoshenko S., Woinowsky-Krieger S. (1959). Theory of Plates and Shells. McGraw-Hill.
+Carslaw H.S., Jaeger J.C. (1959). Conduction of Heat in Solids. Oxford University Press.

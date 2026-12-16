@@ -1,0 +1,13 @@
+family,carrier,payload_kg,pavers,area_m2
+hex_tg,Blue Ghost lander payload (240 kg),240.0,33,2.06
+hex_tg,Apollo LRV payload (490 kg),490.0,69,4.31
+hex_tg,"Lunar Terrain Vehicle, uncrewed cargo (800 kg)",800.0,112,7.0
+square_tg,Blue Ghost lander payload (240 kg),240.0,33,2.06
+square_tg,Apollo LRV payload (490 kg),490.0,68,4.25
+square_tg,"Lunar Terrain Vehicle, uncrewed cargo (800 kg)",800.0,112,7.0
+topological,Blue Ghost lander payload (240 kg),240.0,33,2.06
+topological,Apollo LRV payload (490 kg),490.0,68,4.25
+topological,"Lunar Terrain Vehicle, uncrewed cargo (800 kg)",800.0,112,7.0
+dovetail,Blue Ghost lander payload (240 kg),240.0,33,2.06
+dovetail,Apollo LRV payload (490 kg),490.0,69,4.31
+dovetail,"Lunar Terrain Vehicle, uncrewed cargo (800 kg)",800.0,112,7.0

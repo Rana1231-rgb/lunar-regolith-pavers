@@ -1,0 +1,9 @@
+family,load,fails_above_pct_t25mm_lower,fails_above_pct_t25mm_central,fails_above_pct_t50mm_lower,fails_above_pct_t50mm_central,fails_above_pct_t76mm_lower,fails_above_pct_t76mm_central
+hex_tg,LM,38.2,,,,,
+hex_tg,HEAVY,28.5,34.8,,,,
+square_tg,LM,,,,,,
+square_tg,HEAVY,31.3,37.6,,,,
+topological,LM,29.6,35.9,,,,
+topological,HEAVY,19.9,26.2,,,,
+dovetail,LM,30.3,36.6,,,,
+dovetail,HEAVY,20.6,26.9,,,,
