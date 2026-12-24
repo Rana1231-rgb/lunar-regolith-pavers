@@ -1,18 +1,20 @@
+<a name="model"></a>
+
+[![Lunar regolith pavers. Click to interact with two plates bending under the same changing pressure.](docs/bending.gif)](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation)
+
+**[Open the interactive model](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation)** to rotate both plates and compare stress at the same point. No download needed.
+
 # Lunar regolith pavers
 
 **Sarah Irfan** · Lunar regolith landing-pad pavers · Sep 2026 – Nov 2026
 
 Two pavers bridge the same 200 mm gap. Each transfers about 72% of its load to its neighbours. The plate supported along two opposite edges develops nearly twice the bending stress of the plate supported along all four.
 
-[Read the paper (PDF)](Technical_Note_Regolith_Pavers.pdf) · [Open the interactive model](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation) · [Still image](docs/comparison.png) · [LaTeX source](paper/Technical_Note_Regolith_Pavers.tex)
-
-[![Open the interactive deformation model. Two 50 mm pavers bend under the same changing pressure.](docs/bending.gif)](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation)
+[Read the paper (PDF)](Technical_Note_Regolith_Pavers.pdf) · [Still image](docs/comparison.png) · [LaTeX source](paper/Technical_Note_Regolith_Pavers.tex)
 
 *The shapes magnify bending 4,500 times after removing settlement and tilt. Colour gives the larger absolute principal stress at each element centre. The animation moves through static pressure steps. It cannot predict landing dynamics.*
 
 ## Try the model
-
-Click the animation to open the deformation view in your browser. No download is needed. For offline use, open `docs/index.html` from a local copy of the project.
 
 - **Interlocking joints** lets you turn and assemble four shapes, change porosity and compare two footpad pressures.
 - **Deformation** compares two 50 mm pavers at 20% porosity. Drag either plate to rotate both. Hover over an element to compare it on both plates, or click or tap to pin it. The same element stays selected through replay and in the stress map. **Turn 90°** changes which edges carry load in the one-way model.
@@ -45,6 +47,8 @@ These are numerical comparisons using published terrestrial simulant data. No sp
 4. **Exposure time.** At 1.3 m and 20% porosity, the model reaches 1,092°C after 5 s, 1,113°C after 10 s and 1,142°C after 60 s. The [laboratory references](https://doi.org/10.1038/s41598-023-50391-y) are 1,094 ± 4°C for sintering onset and 1,131 ± 15°C for softening of as-received EAC-1A in argon. Neither defines failure under a plume. The calculation omits melting, material loss and damage.
 
 ## Reproduce the results
+
+For offline use, open `docs/index.html` from a local copy of the project.
 
 Use Python 3.12 in an isolated environment. The direct dependencies in [requirements.txt](requirements.txt) match the tested Windows installation. Run from the project root. The numerical scripts regenerate the tables and figures in `outputs/`, and the viewer build updates its embedded data.
 
