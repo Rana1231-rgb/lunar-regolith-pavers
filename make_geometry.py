@@ -23,7 +23,7 @@ os.makedirs(OUT_G, exist_ok=True)
 
 MARK = {"FT": "o", "FT-m": "s", "SEC": "^", "ABS": "D"}
 LABEL = {"FT": "read in full text", "FT-m": "full text, to re-check", "SEC": "quoted by a second source"}
-INK, ACCENT = "#1f2933", "#b4532a"
+INK, ACCENT = "#1f2933", "#164BB9"
 
 
 def material_figure():
@@ -35,6 +35,9 @@ def material_figure():
         ("modulus", m.modulus_fit(), 1e9, "Young's modulus (GPa)"),
     ]
     for ax, (prop, fit, scale, ylabel) in zip(axes, panels):
+        x = [100*r["p"] for r in m.load(prop, True)]
+        for lo,hi in ((0,min(x)),(max(x),50)):
+            ax.axvspan(lo,hi,color="#E7ECF2",zorder=-2,lw=0)
         seen = set()
         for r in m.load(prop):
             fitted = r["in_fit"] == "1"
@@ -48,19 +51,41 @@ def material_figure():
                         label="fit x/÷ exp(s)")
         if prop == "modulus":
             ax.plot(100 * p, m.E_DENSE_BASALT * np.exp(-fit.b * p) / scale, color=INK, ls="--", lw=1.2,
-                    label="upper bound: dense basalt, same decay")
+                    label="dense basalt proxy, same decay")
         ax.set_yscale("log")
         ax.set_xlabel("Porosity (%)")
         ax.set_ylabel(ylabel)
-        ax.grid(True, which="both", alpha=0.25)
+        ax.spines[["top","right"]].set_visible(False)
         ax.legend(fontsize=6.5, frameon=False, loc="upper right" if prop == "flexural" else "lower left")
     axes[0].set_title("Hollow markers: plotted, not fitted", fontsize=8)
-    axes[2].set_title("Published moduli are crosshead values (too low)", fontsize=8)
-    fig.suptitle("Published data for sintered and laser-melted lunar regolith simulant (not measured here)",
+    axes[2].set_title("Crosshead stiffness may include machine compliance", fontsize=8)
+    fig.suptitle("Grey areas extend beyond the porosity range used in each regression",
                  fontsize=10, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.95))
     fig.savefig(os.path.join(OUT_M, "fig1_material_fits.png"), dpi=200)
     plt.close(fig)
+
+
+def diagnostics():
+    fits, omissions = [], []
+    for name in ("compressive", "flexural", "modulus", "conductivity"):
+        rows = m.load(name, fit_only=True)
+        x = np.array([r["p"] for r in rows])
+        y = np.array([r["y"] for r in rows])
+        fit = m.fit_exponential(x, y)
+        fits.append(dict(property=name, unit=rows[0]["unit"], n=len(x),
+                         source_keys=len({r["source_key"] for r in rows}),
+                         min_pct=round(100*min(x),3), max_pct=round(100*max(x),3),
+                         y0=fit.y0, b=fit.b, log_sd=fit.s if fit.n > 2 else None,
+                         log_r2=fit.r2 if fit.n > 2 else None))
+        if name == "flexural":
+            for i, p in enumerate(x):
+                f = m.fit_exponential(np.delete(x,i),np.delete(y,i))
+                omissions.append(dict(omitted_pct=round(100*p,3), observed_MPa=y[i],
+                                      predicted_MPa=f(p), central_at_20pct_MPa=f(.2),
+                                      lower_at_20pct_MPa=f(.2,1), b=f.b))
+    _write_csv(os.path.join(OUT_M, "fits.csv"), fits)
+    _write_csv(os.path.join(OUT_M, "flexural_omit_one.csv"), omissions)
 
 
 def material_table():
@@ -124,6 +149,7 @@ def geometry_outputs(plan_area=0.0625, thicknesses=(0.025, 0.05, 0.075), porosit
 
 if __name__ == "__main__":
     material_figure()
+    diagnostics()
     for r in material_table():
         print(r)
     rows, carry = geometry_outputs()

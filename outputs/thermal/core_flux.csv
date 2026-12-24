@@ -1,0 +1,4 @@
+cold_flux_MW_m2,peak_surface_C,reaches_sinter_mean,time_to_sinter_s,max_depth_at_sinter_mean_mm,reaches_softening_mean,time_to_softening_s,max_depth_at_softening_mean_mm,heated_depth_mm,constant_flux_time_to_sinter_s,constant_flux_time_to_softening_s
+12.555,2448.242,True,0.027103,2.5005,True,0.029811,2.4076,5.314,0.014438,0.01541
+19.8788,2639.991,True,0.010751,2.7273,True,0.011803,2.6333,5.334,0.005759,0.006147
+21.523,2671.297,True,0.009171,2.7622,True,0.010066,2.6681,5.336,0.004913,0.005244

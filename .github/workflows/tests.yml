@@ -1,0 +1,28 @@
+name: Model checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python make_geometry.py
+      - run: python run_checks.py
+      - run: python structural_diagnostics.py
+      - run: python thermal_diagnostics.py
+      - run: python edge_forces.py
+      - run: python gap_depth.py
+      - run: python plate_control.py
+      - run: python build_viewer.py
+      - run: python paper/figures.py
+      - run: python -m pytest -q tests/test_results.py

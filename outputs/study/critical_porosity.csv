@@ -1,9 +1,9 @@
-family,load,fails_above_pct_t25mm_lower,fails_above_pct_t25mm_central,fails_above_pct_t50mm_lower,fails_above_pct_t50mm_central,fails_above_pct_t76mm_lower,fails_above_pct_t76mm_central
-hex_tg,LM,38.2,,,,,
-hex_tg,HEAVY,28.5,34.8,,,,
+family,load,target_crossing_pct_t25mm_lower,target_crossing_pct_t25mm_central,target_crossing_pct_t50mm_lower,target_crossing_pct_t50mm_central,target_crossing_pct_t76mm_lower,target_crossing_pct_t76mm_central
+hex_tg,LM,,,,,,
+hex_tg,HEAVY,30.34,36.658,,,,
 square_tg,LM,,,,,,
-square_tg,HEAVY,31.3,37.6,,,,
-topological,LM,29.6,35.9,,,,
-topological,HEAVY,19.9,26.2,,,,
-dovetail,LM,30.3,36.6,,,,
-dovetail,HEAVY,20.6,26.9,,,,
+square_tg,HEAVY,30.34,36.658,,,,
+topological,LM,29.969,36.288,,,,
+topological,HEAVY,20.279,26.598,,,,
+dovetail,LM,33.871,,,,,
+dovetail,HEAVY,24.181,30.5,,,,

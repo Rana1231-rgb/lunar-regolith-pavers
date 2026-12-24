@@ -1,6 +1,6 @@
 """Material model for sintered / laser-melted lunar regolith simulant.
 
-Every number here comes from a published source listed in data/references.txt.
+Source values and modelling assumptions are identified below and in data/references.txt.
 The data are for SIMULANTS made on Earth by several different processes, so
 the scatter is large. Nothing here was measured for this project.
 
@@ -27,14 +27,15 @@ TRUE_DENSITY = 2900.0      # kg/m3. JSC-2A helium pycnometer 2.90 g/cm3 (Fateri 
 POISSON = 0.25             # Not measured for sintered simulant. Indyk (2015) computes 0.25-0.27;
                            # textbook basalt 0.257. Stated range 0.20-0.30.
 E_DENSE_BASALT = 91.75e9   # Pa. Textbook dense terrestrial basalt, quoted in Indyk (2015) Table 4-11.
-                           # Used ONLY as an upper bound on stiffness (proxy, not simulant data).
+                           # Higher-stiffness scenario using a terrestrial proxy.
 CTE = 11.0e-6              # 1/K. CUG-1A melted and SPS: 10.9-12.2e-6 (Liu 2024, dilatometer).
-CTE_RANGE = (3.6e-6, 12.2e-6)  # low end: ICON laser-processed highland simulant (secondary source);
-                               # ~5e-6 for microwave-sintered KLS-1 (Kim 2021, abstract)
+CTE_RANGE = (10.9e-6, 12.2e-6)  # Liu (2024), CUG-1A samples below 900 K only.
 EMISSIVITY = 0.90          # Proxy: simulant POWDERS 0.88-0.91 (Gaier et al.); Moon 0.95 (Hayne 2017).
                            # No value found for sintered material.
-T_SOFTEN = 1367.0          # K (1094 C). Start of sintering of EAC-1A in argon (Gines-Palomares 2023b).
-                           # Used as the temperature at which the surface is taken to have failed.
+# Hot-stage microscopy, as-received EAC-1A in argon, Gines-Palomares (2023b),
+# Table 2. Transfer to a brief pulse on a finished paver is unverified.
+T_SINTER = 1094.0 + 273.15  # K, start of sintering (SST), standard deviation 4 C.
+T_SOFTEN = 1131.0 + 273.15  # K, softening (DT), standard deviation 15 C.
 T_GLASS = 920.0            # K. Glass transition of CUG-1A melt (Liu 2024). Reported, not used as a limit.
 CP_ROOM = 740.0            # J/kg/K at room temperature, sintered JSC-2A, all processes (Fateri 2019)
 
@@ -67,7 +68,11 @@ class ExpFit:
 
 def fit_exponential(p, y) -> ExpFit:
     p = np.asarray(p, dtype=float)
-    ln = np.log(np.asarray(y, dtype=float))
+    y = np.asarray(y, dtype=float)
+    if (p.ndim != 1 or p.size < 2 or p.shape != y.shape or np.ptp(p) == 0
+            or np.any(~np.isfinite(p)) or np.any(~np.isfinite(y)) or np.any(y <= 0)):
+        raise ValueError("Need paired finite values, positive property and distinct porosities")
+    ln = np.log(y)
     slope, intercept = np.polyfit(p, ln, 1)
     res = ln - (slope * p + intercept)
     dof = max(len(p) - 2, 1)
@@ -95,8 +100,7 @@ def flexural_fit() -> ExpFit:
 
 
 def modulus_fit() -> ExpFit:
-    """Crosshead compression moduli (Indyk 2015; Gualtieri 2015). These are low
-    because the test machine's own flex is included. Lower bound on stiffness."""
+    """Crosshead compression moduli (Indyk 2015; Gualtieri 2015). Machine compliance can lower apparent stiffness."""
     return _fit("modulus", 1e9)
 
 
@@ -111,12 +115,12 @@ def bulk_density(p):
 
 
 def specific_heat(T):
-    """J/kg/K. Lunar regolith polynomial of Hayne et al. (2017), Table A1,
-    valid to about 400 K, held constant above 400 K (about 910 J/kg/K).
-    It gives 771 J/kg/K at 300 K against 740 measured on sintered JSC-2A.
-    No measured high-temperature curve was found, so holding it constant is an
-    assumption; it under-estimates heat capacity when hot, which is conservative
-    (it predicts a hotter surface)."""
+    """J/kg/K. Lunar soil proxy from Hayne et al. (2017), Table A1.
+
+    Clip to 90–400 K. Above 400 K this plateau is an assumption. Liu (2024),
+    Fig. 6b, reports temperature dependence for processed CUG-1A. The thermal
+    solver varies the hot branch separately to test this assumption.
+    """
     T = np.clip(np.asarray(T, dtype=float), 90.0, 400.0)
     c = (-3.6125, 2.7431, 2.3616e-3, -1.2340e-5, 8.9093e-9)
     return c[0] + c[1] * T + c[2] * T**2 + c[3] * T**3 + c[4] * T**4
@@ -128,7 +132,7 @@ class Material:
 
     strength: 'central' uses the fitted curve; 'lower' uses curve * exp(-s).
     stiffness: 'low' uses the crosshead-modulus fit; 'high' scales dense basalt
-               (91.75 GPa) by the same porosity factor. The truth is between.
+               (91.75 GPa) by the same porosity factor. Neither scenario is a bound.
     """
 
     porosity: float
@@ -136,6 +140,10 @@ class Material:
     stiffness: str = "high"
 
     def __post_init__(self):
+        if not 0 <= self.porosity < 1:
+            raise ValueError("Porosity is a fraction in [0, 1)")
+        if self.strength not in ("lower", "central") or self.stiffness not in ("low", "high"):
+            raise ValueError("Unknown material scenario")
         n = 1.0 if self.strength == "lower" else 0.0
         p = self.porosity
         self.rho = float(bulk_density(p))

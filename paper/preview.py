@@ -1,0 +1,62 @@
+"""Record the README still and animation with Pillow, Playwright and Chrome."""
+from io import BytesIO
+from math import cos, pi
+from pathlib import Path
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+
+
+def frames():
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chrome", headless=True)
+        page = browser.new_page(viewport=dict(width=1060, height=780), reduced_motion="reduce")
+        page.goto((DOCS / "index.html").as_uri() + "#deformation")
+        page.evaluate("document.fonts.ready")
+        page.add_style_tag(content="""
+            #rotate,.timeline,.reading,.fehead .switch,.inspect{display:none}
+            #deformation{background:#fff;padding:12px 8px}
+            .fehead{margin:0 0 14px}.key{margin:12px 0 2px}
+            .surface{padding:16px}.surface .frame{height:236px}
+            .measures{font-size:12px}.measures output{font-size:13px}
+        """)
+        page.evaluate("""() => {
+            $('.fehead').append($('#press'));
+            $('#rotate').previousSibling.textContent='';
+            $('.key span:last-child').textContent='Bending stress   /   4,500× vertical magnification';
+        }""")
+        panel = page.locator("#deformation")
+
+        def shot(hold_ms):
+            page.evaluate("""() => {
+                const heading=$('.fehead h2');
+                heading.textContent=pinned?'Element '+cellName(picked)+' · south edge':'Lunar regolith pavers';
+                const out=$('#press');
+                out.textContent='Footpad pressure   '+out.textContent;
+            }""")
+            return Image.open(BytesIO(panel.screenshot())).convert("RGB"), hold_ms
+
+        for pressure in range(100, -1, -4):
+            page.evaluate("v=>{loadStep.value=v;showFE()}", pressure)
+            yield shot({100: 1200, 0: 400}.get(pressure, 80))
+        for pressure in range(4, 101, 4):
+            page.evaluate("v=>{loadStep.value=v;showFE()}", pressure)
+            yield shot(650 if pressure == 100 else 80)
+
+        # The last part moves only the camera. D1 remains the same material cell.
+        page.evaluate("choose(3,true)")
+        for step in range(41):
+            fraction = (1 - cos(pi * step / 20)) / 2
+            page.evaluate("""f=>orbit(startView.azimuth-1.15*f, startView.elevation+.58*f)""", fraction)
+            yield shot({0: 850, 20: 850, 40: 650}.get(step, 70))
+        browser.close()
+
+
+if __name__ == "__main__":
+    pictures, times = zip(*frames())
+    still = pictures[0]
+    still.save(DOCS / "comparison.png")
+    still.save(DOCS / "bending.gif", save_all=True, append_images=pictures[1:],
+               duration=list(times), loop=0, disposal=1, optimize=True)

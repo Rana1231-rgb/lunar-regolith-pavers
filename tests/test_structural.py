@@ -118,3 +118,65 @@ def test_key_and_incline_checks():
     assert k["shear"] == pytest.approx(1.5 * 8500 / (0.05 / 3))
     inc = st.incline_check(1000.0, 0.05, 20.0)
     assert inc["thrust"] == pytest.approx(1000.0 / np.tan(np.radians(20.0)))
+
+
+@pytest.mark.parametrize("n", [5, 6, 8, 10, 12, 16])
+def test_clipped_tributaries_preserve_void_width_and_load(n):
+    L, q = 0.25, 136e3
+    patch = st.PaverPatch(3, 2, L, 0.025, 20e9, 0.25, st.K_COMPACTED, joint="none", n=n)
+    support = patch.strip_support(4)
+    assert np.all(support[patch.pav != 4] == 1.)
+    assert np.all((support >= 0.) & (support <= 1.))
+    assert support[patch.pav == 4] @ patch.trib == pytest.approx(0.2 * L**2, abs=1.e-14)
+    assert patch.strip_load(q, 1.43 * L).sum() == pytest.approx(1.43 * q * 2 * L**2)
+
+
+@pytest.mark.parametrize("joint", ["none", "two-way", "one-way"])
+def test_field_and_support_balance_at_partial_load(joint):
+    L, t, rho, q = 0.25, 0.025, 2320., st.HEAVY.pressure
+    patch, r, _ = st.void_case(L, t, 30e9, 0.25, st.K_COMPACTED, q, joint, rho, n=6,
+                               load_fraction=0.4)
+    assert r.converged
+    assert r.total_load == pytest.approx((0.4 * 9 * q + 18 * rho * t * st.G_MOON) * L**2)
+    assert r.balance_error <= st.BALANCE_TOL
+    assert r.residual_error <= st.RESIDUAL_TOL
+    assert r.reaction.min() >= 0.
+    assert r.sigma_element.shape == (18, 6, 6)
+    assert r.sigma_element.max(axis=(1, 2)) == pytest.approx(r.sigma_by_paver)
+    assert r.sigma_max == pytest.approx(r.sigma_element.max())
+    assert (r.edge_transfer_max == 0.) == (joint == "none")
+    assert r.edge_transfer_max <= L * r.joint_force_max + 1.e-10
+    assert np.allclose(patch.xy, r.xy)
+
+
+def test_residual_detects_unsolved_contact_and_capped_iteration_count():
+    patch = st.PaverPatch(1, 1, 0.25, 0.05, 30e9, 0.25, st.K_COMPACTED, joint="none", n=8)
+    F = patch.strip_load(136e3, 0.125)
+    r = patch.solve(F, max_iter=1)
+    assert not r.converged
+    assert r.residual_error > st.RESIDUAL_TOL
+    assert patch.solve(F).converged
+
+
+def test_unilateral_free_travel_and_rotated_checkerboard():
+    patch = st.PaverPatch(2, 1, 0.25, 0.025, 30e9, 0.25, st.K_COMPACTED,
+                          joint="one-way", joint_gap=0.005)
+    r = patch.solve(patch.strip_load(5e3, 0.25))
+    assert r.converged and r.joint_force_max == 0.
+    r = patch.solve(patch.strip_load(50e3, 0.25))
+    assert r.converged and r.joint_force_max > 0.
+    rotated = st.PaverPatch(2, 1, 0.25, 0.025, 30e9, 0.25, st.K_COMPACTED,
+                            joint="one-way", reverse_pattern=True)
+    r = rotated.solve(rotated.strip_load(50e3, 0.25))
+    assert r.converged and r.joint_force_max == 0.
+
+
+@pytest.mark.parametrize("t", [0.075, 0.13])
+def test_stiff_one_way_void_reaches_equilibrium(t):
+    from pavers.material import Material
+    m = Material(.20)
+    _, r, _ = st.void_case(.25, t, m.E_high, m.nu, st.K_COMPACTED, st.HEAVY.pressure,
+                           "one-way", m.rho)
+    assert r.converged
+    assert r.reaction.sum() == pytest.approx(r.total_load, rel=st.BALANCE_TOL)
+    assert r.joint_force_max < 3. * st.HEAVY.pressure * .25

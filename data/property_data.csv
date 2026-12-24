@@ -25,7 +25,7 @@ modulus,8.44,5.98,GPa,0.71,JSC-1A mix,pressed and sintered,Gualtieri2015,SEC,1,a
 modulus,5,10.3,GPa,,CSM-LHT-1,solar powder bed fusion,Carter2023,SEC,0,via Azami2024 review; "95 % density"
 modulus,44,0.0417,GPa,0.0067,JSC-1A,laser powder bed fusion 50 W,Goulas2019,FT,0,range end only (41.7 to 287.3 MPa over 44 to 49 % porosity)
 modulus,49,0.2873,GPa,0.0064,JSC-1A,laser powder bed fusion 50 W,Goulas2019,FT,0,range end only
-conductivity,20.0,1.10,W/m/K,,JSC-2A,laser melted (2.32 g/cm3),Fateri2019,FT,1,25 C under vacuum; porosity = 1 - 2.32/2.90
-conductivity,45.9,0.55,W/m/K,,JSC-2A,solar sintered (1.57 g/cm3),Fateri2019,FT,1,25 C under vacuum; porosity = 1 - 1.57/2.90
+conductivity,20.0,1.10,W/m/K,,JSC-2A,laser melted (2.32 g/cm3),Fateri2019,FT,1,Fateri section 4.5 at 25 C; units follow Fig. 8; porosity = 1 - 2.32/2.90
+conductivity,45.9,0.55,W/m/K,,JSC-2A,solar sintered (1.57 g/cm3),Fateri2019,FT,1,Fateri section 4.5 at 25 C; units follow Fig. 8; porosity = 1 - 1.57/2.90
 conductivity,0.3,2.65,W/m/K,,CUG-1A,spark plasma sintered 1000 C,Liu2024,FT,0,at 1073 K (paper is inconsistent: conclusions say 1273 K)
 conductivity,4.5,1.6,W/m/K,,CUG-1A,melted 1200 C,Liu2024,FT,0,at 1073 K

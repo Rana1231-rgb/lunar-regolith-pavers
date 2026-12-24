@@ -3,3 +3,9 @@ __pycache__/
 .pytest_cache/
 .venv/
 outputs/results.json
+
+*.log
+*.aux
+*.out
+*.synctex.gz
+.DS_Store

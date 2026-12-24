@@ -1,0 +1,985 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=29mm,top=25mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,graphicx,xcolor,microtype,caption,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[small]{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Load transfer and transient heating in jointed regolith paving for lunar landing pads},pdfauthor={Sarah Irfan}}
+\renewcommand{\figurename}{Fig.}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\captionsetup[table]{position=above}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.65em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.65em}{}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\bibsep}{2pt}
+\urlstyle{same}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.11}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{totalnumber}{4}
+\newcommand{\C}{\ensuremath{\,^{\circ}\mathrm{C}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\definecolor{blue}{HTML}{234F77}
+\definecolor{pale}{HTML}{E9EFF2}
+\definecolor{quiet}{HTML}{595F64}
+\definecolor{ink}{HTML}{191919}
+
+\title{Load transfer and transient heating in jointed\\regolith paving for lunar landing pads}
+\author{Sarah Irfan}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A paving unit can shed most of its load to adjacent units and still develop a higher bending
+stress than it would in isolation. To examine this effect in modular lunar landing pads,
+eighteen plates were analysed on a compression-only foundation with a 200\,mm wide strip of
+support removed beneath one 250\,mm square unit. At a footpad pressure of 136.2\,kPa,
+bilateral shear connections transferred 72.5\% of the load on a 50\,mm thick plate to its
+neighbours. Unilateral connections representing laterally confined inclined faces transferred
+72.1\%. The corresponding peak bending stresses were 1.26 and 2.47\,MPa. Rotating the
+unilateral contact pattern reduced the stress to 1.79\,MPa, below the value of 2.02\,MPa for
+free slip. When a floor was introduced 100\,mm below the original ground level, the
+free-slipping plate regained support and its peak stress fell to 0.64\,MPa. Both inclined
+arrangements still spanned the depression. A separate heat conduction analysis compared
+insulated and heated joint faces. At 1.7\,m from the exhaust axis, applying the upper surface
+heating condition to the joint face raised the calculated temperature 3\,mm inside the corner
+by $176\C$ after 10\,s.
+\end{abstract}
+
+\section{Introduction}
+
+A footpad can cover several paving units even when the loss of ground support is confined to
+one of them. For a continuous landing pad, a bending moment can develop across the boundary of
+the unsupported region. For individual pavers, the moment carried across a joint may be
+negligible while the shear force remains appreciable. In that case the position of the
+supporting edges relative to the depression affects the bending of the paver.
+
+Flat slab analyses of lunar landing and launch pads provide estimates of footpad pressure and
+exhaust heating \cite{mount,jehn}. The manufacture of individual paving elements by laser
+melting of regolith simulant has also been demonstrated \cite{pave}. The latter approach
+introduces an interface at which the mechanical and thermal boundary conditions differ from
+those of a slab. A vertical face, for example, can resist translation in the plane of the
+paving while offering little resistance to differential settlement. The same face may be
+exposed to hot gas if the joint opens.
+
+Inclined contacts can prevent removal of a block from a confined assembly \cite{dyskin}.
+Williams and Siegmund \cite{williams} varied the tiling of a laterally confined assembly under
+a point load. Feldfogel et al.\ \cite{feldfogel} analysed slip at individual interfaces in
+tests on framed panels. In both configurations a perimeter restraint supplied the lateral
+reactions. For paving laid on granular material, the availability of that restraint is
+uncertain. A further distinction is that ground contact can be lost and subsequently recovered
+beneath a single unit.
+
+The present study isolates the effect of the directions in which an edge can transmit vertical
+force. The plate dimensions, applied pressure and area of lost support are held fixed.
+Reversing the orientation of the inclined joints then permits a comparison at nearly constant
+total edge reaction. Figure~\ref{fig:contact_fields} compares the four load paths for the case
+in which the floor remains out of reach. A separate calculation considers the thermal
+consequence of exposing one side of a joint during a prescribed exhaust pulse. No relation
+between mechanical opening and gas flow is imposed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/contact_fields.pdf}
+\caption{Bending stress (MPa) in a 50\,mm plate spanning an open depression, viewed from
+above. Grey marks locate the ends of the two ground strips. Black dots identify edges
+supplying upward force. A white ring marks one cell attaining the peak. The percentage is the
+fraction of load transferred to neighbours. The plate and ground orientation are fixed in all
+four panels.}
+\label{fig:contact_fields}
+\end{figure}
+\section{Mechanical formulation}
+\label{sec:model}
+
+\subsection{Joint geometry and support conditions}
+
+Figure~\ref{fig:geometry} shows four paving units of equal nominal plan area. A tongue of
+thickness $t/3$ projects a distance $t/4$ from the square and hexagonal units of thickness
+$t$. The upper and lower lips of the groove allow a change of sign in the shear transmitted
+across the joint. The inclined faces of the third unit make an angle of $20^\circ$ with the
+vertical. Successive units are rotated through $90^\circ$, so that downward motion of an
+interior unit closes one pair of opposite interfaces and opens the other. The dovetail on the
+fourth unit lies wholly in plan. In the absence of friction, its vertical faces transmit no
+vertical force (Fig.~\ref{fig:sections}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/geometry.pdf}
+\caption{Paving units of thickness 50\,mm at a porosity of 0.20. Solid lines denote the upper
+outline. Broken lines indicate the key or the lower face. Masses are calculated from the
+profile volumes.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{.96\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex,line join=round]
+\foreach \x/\name in {0/(a) Tongue and groove,5.35/(b) Inclined joint,10.7/(c) Vertical joint}{
+\begin{scope}[shift={(\x,0)}]\node[anchor=west,font=\small] at (0,1.75){\name};
+\draw[->,thick,blue] (.9,1.52)--(.9,1.13);\end{scope}}
+\filldraw[fill=pale,draw=blue] (0,0)--(2,0)--(2,.34)--(2.48,.34)--(2.48,.68)--(2,.68)--(2,1.02)--(0,1.02)--cycle;
+\filldraw[fill=quiet!10,draw=quiet] (2.12,0)--(4.25,0)--(4.25,1.02)--(2.12,1.02)--(2.12,.77)--(2.6,.77)--(2.6,.25)--(2.12,.25)--cycle;
+\draw[<->,thick,blue] (2.95,.13)--(2.95,.9);
+\filldraw[fill=pale,draw=blue] (5.35,0)--(7.15,0)--(7.52,1.02)--(5.35,1.02)--cycle;
+\filldraw[fill=quiet!10,draw=quiet] (7.28,0)--(9.6,0)--(9.6,1.02)--(7.65,1.02)--cycle;
+\draw[->,thick,blue] (7.38,.5)--(6.43,.85);
+\filldraw[fill=pale,draw=blue] (10.7,0) rectangle (12.75,1.02);
+\filldraw[fill=quiet!10,draw=quiet] (12.9,0) rectangle (15,1.02);
+\draw[->,thick,blue] (12.35,.76)--(12.35,-.18);
+\node[anchor=west] at (0,-.45){Bilateral};
+\node[anchor=west] at (5.35,-.45){Unilateral};
+\node[anchor=west] at (10.7,-.45){Free slip};
+\end{tikzpicture}}
+\caption{Idealised joint sections. The arrows denote imposed movement, possible relative
+motion or the contact normal. Clearances are exaggerated.}
+\label{fig:sections}
+\end{figure}
+
+The repeat area, including a nominal 2\,mm joint, is $0.0625\,\mathrm{m^2}$. All units are
+represented mechanically by square plates of side $L=250$\,mm. This substitution permits the
+shear law to be varied independently of the span. It assigns the same structural response to
+both keyed units. The hexagonal repeat measures 268.64\,mm across flats and would require a
+separate six-edge contact model.
+
+Nine of the eighteen plates in Fig.~\ref{fig:patch} carry a uniform pressure $q$. The straight
+boundary of the loaded region approximates part of a footpad perimeter. On the middle plate of
+the loaded region, a depression extends between the north and south edges, leaving strips of
+width 25\,mm along the west and east edges. The external boundaries of the array are free.
+Self-weight acts on the full nominal area of each plate.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{.96\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+\fill[blue!19] (0,0) rectangle (3.6,3.6);
+\fill[quiet!8] (3.6,0) rectangle (7.2,3.6);
+\fill[blue] (1.2,1.2) rectangle (2.4,2.4);
+\fill[ink] (1.32,1.2) rectangle (2.28,2.4);
+\draw[white,very thick,step=1.2] (0,0) grid (7.2,3.6);
+\node at (1.8,3.98){Loaded};\node at (5.4,3.98){Unloaded};
+\draw[<->] (0,-.23)--node[below]{1.50 m} (7.2,-.23);
+\draw[->,blue] (2.25,1.8)--(8.2,1.8);
+\begin{scope}[shift={(8.55,0)}]
+\filldraw[fill=pale,draw=blue] (0,1.65) rectangle (6,2.25);
+\foreach \x in {.2,.9,1.6,2.3,3,3.7,4.4,5.1,5.8}{\draw[->,blue] (\x,3.07)--(\x,2.32);}
+\fill[quiet!50] (0,1.25) rectangle (.6,1.65);
+\fill[quiet!50] (5.4,1.25) rectangle (6,1.65);
+\draw[<->] (.6,1)--node[below]{200 mm gap} (5.4,1);
+\node at (3,3.55){Pressure $q$ plus self-weight};
+\node at (3,.02){25 mm bearing strip on each side};
+\end{scope}
+\end{tikzpicture}}
+\caption{Plan of the $6\times3$ array and section through the plate above the depression.
+North is upwards in plan. The dark strip represents the area initially out of contact with the
+foundation.}
+\label{fig:patch}
+\end{figure}
+
+For a lander of mass $m=50{,}800$\,kg with the full load initially applied to one footpad of
+diameter $d_f=1$\,m, the pressure used here is
+\begin{equation}
+ q=\frac{1.3\,mg}{\pi d_f^2/4}=136.2\,\mathrm{kPa},
+ \qquad g=1.62\,\mathrm{m\,s^{-2}} .
+ \label{eq:pressure}
+\end{equation}
+The factor 1.3 is an allowance for impact \cite{mount}. The static load on the nine plates is
+$9qL^2=76.6$\,kN before self-weight. The difference from the nominal footpad force of
+107.0\,kN follows from the area retained in the local model. A second pressure of 82.7\,kPa
+corresponds to the 12\,psi structural test requirement for the Apollo lunar module footpad
+\cite{rogers}.
+
+\subsection{Material properties}
+
+Porosity $p$ denotes the void volume fraction. Bulk density was taken as
+$\rho=2900(1-p)$\,kg\,m$^{-3}$ \cite{fateri}. The available measurements of compressive
+strength, flexural strength, Young's modulus and thermal conductivity refer to different
+terrestrial simulants and consolidation processes \cite{liu,indyk,gual,azami,fateri}. To
+interpolate each property $y$ separately, unweighted least squares was applied to the
+exponential relation commonly used for porous ceramics \cite{rysh},
+\begin{equation}
+ \ln y_i=\ln y_0-bp_i+e_i,\qquad
+ s^2=\frac{1}{N-2}\sum_{i=1}^{N}e_i^2,\quad N>2.
+ \label{eq:fit}
+\end{equation}
+The numerical value of $y$ is expressed in the units of Table~\ref{tab:material}. Each
+observation is a reported value or a group mean. The two conductivity observations determine
+both coefficients exactly. The values and units used here follow Fig.~8 and Sect.~4.5 of
+Fateri et al.\ \cite{fateri}, whose text gives inconsistent units for conductivity.
+
+\begin{table}[htbp]
+\centering
+\caption{Exponential fits to simulant properties. The residual standard deviation $s$ and
+coefficient of determination refer to logarithms. The range is that of the fitted
+observations.}
+\label{tab:material}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Property &  $N$ & Porosity (\%) & $y_0$ & $b$ & $s$ & $R^2_{\log}$\\\midrule
+Compression (MPa)&12&0.30–40.00&199.28&4.540&0.422&0.738\\
+Flexure (MPa)&4&0.30–29.30&58.35&5.145&0.325&0.876\\
+Modulus (GPa)&4&0.41–11.78&10.02&5.509&0.115&0.912\\
+Conductivity (W\,m$^{-1}$\,K$^{-1}$)&2&20.00–45.90&1.879&2.676&\multicolumn{2}{c}{---}\\\bottomrule
+\end{tabular*}
+\end{table}
+
+The flexural data consist of four means for spark plasma sintered CUG-1A \cite[Table~2]{liu}.
+At $p=0.20$ the fitted strength is 20.85\,MPa. Reducing the log strength by $s$ gives
+$f_-=15.06$\,MPa, used below as a sensitivity case. This reduction has no assigned probability
+of failure. Figure~\ref{fig:regression} shows why the distinction matters. Omitting the group
+at $p=0.293$ leaves three groups at $p\leq0.045$ and reduces the extrapolated mean at $p=0.20$
+to 2.15\,MPa. Omitting any other group gives 19.92 to 22.19\,MPa. The dependence on the
+high-porosity group cannot be separated from the effect of processing temperature in these
+data.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/regression.pdf}
+\caption{Flexural strength of CUG-1A. (a) Group means and reported scatter \cite{liu}. Shading
+denotes $\pm s$ in log strength. (b) Fits obtained by successively excluding one group. The
+shaded interval at high porosity lies outside the observations.}
+\label{fig:regression}
+\end{figure}
+
+The modulus inferred from crosshead displacement may include machine compliance. Two
+calculations were therefore made with $E=E_0\exp(-5.509p)$. The measured fit gives
+$E_0=10.02$\,GPa. Substitution of a dense basalt modulus \cite{indyk} gives $E_0=91.75$\,GPa.
+At $p=0.20$ both choices extrapolate the measured slope. The resulting moduli are 3.33 and
+30.49\,GPa respectively. Unless otherwise indicated, the structural results refer to the
+latter modulus, $p=0.20$ and the pressure in Eq.~\eqref{eq:pressure}.
+
+\subsection{Plate and interface discretisation}
+
+Each plate was divided into $n\times n$ ($n=8$ unless stated otherwise) rectangular
+Adini--Clough--Melosh elements, with transverse displacement $w$ and two slopes at each
+corner. Downward displacement is positive. The Kirchhoff plate rigidity is
+$D=Et^3/[12(1-\nu^2)]$ with $\nu=0.25$ \cite{plates}. Adjacent plates have independent
+rotations. For principal bending moments per unit length $M_1$ and $M_2$, the maximum absolute
+bending stress reported for the plate above the depression is
+\begin{equation}
+ \sigma_b=\max_{e}\frac{6}{t^2}\max\bigl(|M_{1,e}|,|M_{2,e}|\bigr),
+ \label{eq:bending}
+\end{equation}
+where $e$ indexes element centres. Equation~\eqref{eq:bending} excludes the local stress at
+the root of a key.
+
+At node $i$ the tributary area is divided geometrically between the original ground level
+($A_{s,i}$) and the floor of a depression of depth $d$ ($A_{r,i}$). With $[x]_+=\max(x,0)$ the
+upward reaction is
+\begin{equation}
+ R_i=k_s\bigl(A_{s,i}[w_i]_++A_{r,i}[w_i-d]_+\bigr).
+ \label{eq:soil}
+\end{equation}
+The foundation modulus $k_s=2.167$\,MN\,m$^{-3}$ corresponds to the 80\% relative density case
+in Mount et al.\ \cite[Table~4]{mount}. The reference calculation omits the second term,
+leaving the depression open at all displacements.
+
+Let $\delta$ be the downward movement of a plate relative to its neighbour. Take $v$ positive
+upwards on the first plate, $a$ as the vertical clearance and $s_j=\pm1$ as the sign of
+approach at the interface. The three line forces are
+\begin{equation}
+ v(\delta)=
+ \begin{cases}
+ K_j\delta, & \text{bilateral shear connection},\\
+ s_j K_j[s_j\delta-a]_+, & \text{unilateral connection},\\
+ 0, & \text{free slip}.
+ \end{cases}
+ \label{eq:joint}
+\end{equation}
+Treating the tongue as a short layer in shear gives $K_j=G(t/3)/(t/4)=4G/3$, with
+$G=E/[2(1+\nu)]$. Assigning the same stiffness to a closed inclined interface isolates the
+sign constraint. There is no independent measurement of that stiffness. Initially $a=0$. In
+the E--W arrangement, downward movement of the central plate relative to all four neighbours
+closes the east and west contacts ($s_j=+1$) and opens the north and south contacts
+($s_j=-1$). Reversing the signs throughout the array gives the N--S arrangement.
+
+The discrete equations were solved by updating the active springs and enforcing descent of the
+piecewise quadratic potential. Regularisation of the search direction was excluded from the
+final residual. For each fixed depression contact set, global vertical imbalance and the
+largest nodal residual were each limited to $10^{-7}$ of the total absolute vertical load,
+with residual moments divided by the element width. The 54 reference and 36 coefficient
+calculations required at most 15 iterations. Numerical comparisons are given in
+Appendix~\ref{app:checks}.
+
+\section{Bending over a local depression}
+\label{sec:results}
+
+\subsection{Distribution of the edge reactions}
+
+Denote the total load on the plate above the depression by $P=(q+\rho gt)L^2$ and the signed
+resultant on each edge by $V_j=\int_j v\,\mathrm{d}\ell$. Vertical equilibrium gives the
+fraction of the load transferred to neighbouring units,
+\begin{equation}
+ \eta=\frac{\sum_{j=1}^4 V_j}{P}=1-\frac{\sum_iR_i}{P}.
+ \label{eq:transfer}
+\end{equation}
+The two evaluations of $\eta$ use the interface forces and the foundation reactions
+independently. An edge on which the adjacent unit bears down contributes negatively to the
+first sum.
+
+For $t=50$\,mm, $P=8.525$\,kN. The net upward force supplied by the adjoining units was
+6.183\,kN with bilateral connections and 6.146\,kN with unilateral connections bearing at the
+east and west edges. Although the difference was only 37.5\,N before rounding, the north and
+south edges together supplied 3.36\,kN in the first case and no force in the second
+(Fig.~\ref{fig:reactions}). The west and east edges, already supported from below by the two
+remaining strips of ground, carried almost the entire difference.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.93\linewidth]{figures/reactions.pdf}
+\caption{Vertical reactions on the 50\,mm plate. The outer values are edge resultants in kN,
+positive upwards. The inner value is the foundation reaction in kN. Arrows locate the loaded
+edges in plan. The pale strip is unsupported.}
+\label{fig:reactions}
+\end{figure}
+
+In the bilateral case the largest bending stress occurred near the centre of the plate. When
+the end reactions at the north and south edges vanished, the maximum moved to the vicinity of
+a free edge and increased from 1.26 to 2.47\,MPa (Fig.~\ref{fig:surfaces}). The corresponding
+stress with free slip on all four sides was 2.02\,MPa. Transferring load to the neighbouring
+units along the two supported edges therefore increased the peak bending stress by 22\%
+relative to free slip.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/surfaces.pdf}
+\caption{Bending of the plate above the open depression. The displacement remaining after
+subtraction of a least-squares plane is magnified 4500 times. Colour represents the larger
+absolute principal bending stress at each element centre. The drawn side depth is schematic.}
+\label{fig:surfaces}
+\end{figure}
+
+Reversing the alternating pattern of contacts brought the north and south edges into bearing.
+The stress decreased by 27.3\% to 1.79\,MPa as the transfer fraction decreased by 0.53
+percentage points. The same ordering was obtained at 25\,mm (Table~\ref{tab:loads}). The two
+orientations of the inclined joint fall on opposite sides of the free-slip result at both
+thicknesses.
+
+\begin{table}[htbp]
+\centering
+\caption{Computed response at $q=136.2$\,kPa and $n=8$. E--W and N--S denote the pair of edges
+supplying upward reactions. $\bar w$ is mean settlement and $\Delta w$ is the range of nodal
+displacements after subtraction of the fitted plane.}
+\label{tab:loads}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Connection & $t$ (mm) & $\eta$ (\%) & $\sigma_b$ (MPa) & $f_-/\sigma_b$ & $\bar w$ (mm) & $\Delta w$ ($\mu$m)\\
+\midrule
+Bilateral       &25&72.49&4.98&3.03&86.5&103.7\\
+Unilateral E--W &25&72.04&9.90&1.52&88.0&184.8\\
+Unilateral N--S &25&71.56&7.19&2.09&89.5&165.7\\
+Free slip       &25&0&8.07&1.87&314.6&159.2\\
+\addlinespace
+Bilateral       &50&72.53&1.26&11.96&86.5&13.2\\
+Unilateral E--W &50&72.09&2.47&6.11&87.9&22.4\\
+Unilateral N--S &50&71.56&1.79&8.40&89.5&20.2\\
+Free slip       &50&0&2.02&7.46&314.7&19.9\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The separation of settlement from bending is particularly important for the thicker units. At
+50\,mm the bilateral and unilateral E--W plates settled by 86.47 and 87.86\,mm. The slopes of
+the fitted planes were 16.28 and 16.22\,mrad, respectively. Subtracting these planes reduces
+the displacement ranges to 13 and 22\,$\mu$m without altering the plate curvatures.
+
+\subsection{Position of the support resultant}
+
+A strip spanning west to east helps explain why the E--W arrangement gives a higher stress
+than free slip. Assume symmetry and a uniform pressure $q_{\mathrm{eff}}=q+\rho gt$. Each side
+carries $q_{\mathrm{eff}}L/2$ per unit width. If a fraction $\eta$ acts at the edge and the
+remainder at the centre of the bearing strip of width $b_s=25$\,mm, the resultant lies at
+$\bar a=(1-\eta)b_s/2$ from that edge. Taking moments about midspan gives
+\begin{equation}
+ M_0=\frac{q_{\mathrm{eff}}L^2}{8}\left(1-\frac{4\bar a}{L}\right),\qquad
+ c_s=\frac{6M_0}{qL^2}=\frac{q_{\mathrm{eff}}}{q}\frac{3}{4}
+ \left(1-\frac{4\bar a}{L}\right).
+ \label{eq:strip}
+\end{equation}
+In free slip $\bar a=12.5$\,mm. In the 25\,mm E--W calculation the neighbours take about 72\%
+of the load, moving the resultant outwards to $\bar a\simeq3.49$\,mm. The midspan stress
+coefficient $c_s$ consequently rises from 0.600 to 0.709.
+
+Equation~\eqref{eq:strip} uses the transfer fraction from the plate solution. At $n=8$ and 16
+the respective fractions of 0.720436 and 0.720590 give $c_s=0.7086$ to four decimal places in
+both cases. The corresponding peak plate coefficients $\sigma_b t^2/(qL^2)$ are 0.7267 and
+0.7530, higher by 2.6\% and 6.3\%. The strip explains the change in moment arm but places no
+upper bound on a local principal stress. For N--S and bilateral contact, reactions along the
+other two sides introduce two-way action outside its assumptions.
+
+\subsection{Re-establishment of ground contact}
+\label{sec:recontact}
+
+Even with continuous support a uniform pressure of 136.2\,kPa would produce a settlement
+$q/k_s=62.9$\,mm in the assumed spring bed. For a freely slipping rigid plate, vertical
+equilibrium while both levels remain in contact gives
+\begin{equation}
+ \bar w=\frac{q+\rho gt}{k_s}+\frac{A_r}{L^2}d ,
+ \label{eq:rigid}
+\end{equation}
+where $A_r$ is the recessed area. With $A_r/L^2=0.8$ and $t=25$\,mm, the first term is
+62.9\,mm. Thus a depression 100\,mm deep gives a settlement of 142.9\,mm. The floor still
+carries load. The limiting depth for loss of contact in this rigid approximation is 314.6\,mm,
+which accounts for the large settlement in the free-slip calculation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/recontact.pdf}
+\caption{Effect of depression depth on (a) maximum bending stress and (b) mean settlement for
+$t=25$\,mm. Lines connect 21 solutions per arrangement. The 350\,mm case recovers the open
+depression limit.}
+\label{fig:recontact}
+\end{figure}
+
+Ground contact ceased at smaller depths for all three connected configurations
+(Fig.~\ref{fig:recontact}). At $d=25$\,mm the stresses were 1.33\,MPa for bilateral contact,
+2.71 and 1.98\,MPa for E--W and N--S contact, and 0.64\,MPa for free slip. At $d=100$\,mm all
+three connected plates spanned the depression. Their stresses returned to 4.98, 9.90 and
+7.19\,MPa, respectively. The freely slipping plate still bore on the floor and developed only
+2.57\,MPa. For free slip the peak first exceeded the N--S value between the samples at 280 and
+285\,mm. At 285\,mm the free-slip plate still bore on the entire recessed area. The 0.006\,MPa
+difference at 280\,mm is too small to establish a critical depth from this mesh.
+
+Repeating the 21 depths for each arrangement at $t=50$\,mm confirmed that the ordering in
+Table~\ref{tab:loads} depends on the persistence of the void. At $d=100$\,mm, free slip gave
+0.642\,MPa. Both inclined plates remained clear of the floor, with stresses of 2.467 and
+1.794\,MPa. Under free slip the ground at the lower level thus carried load that an open
+depression would have left the plate to span.
+
+\subsection{Mesh dependence and thickness estimates}
+
+A stress equal to two thirds of the assumed strength \cite{mount} corresponds to a
+strength-to-stress ratio of 1.5. For the 25\,mm unilateral E--W case this ratio decreased
+successively from 1.537 to 1.522, 1.503, 1.486 and 1.469 as $n$ increased from 6 to 8, 10, 12
+and 16. Over the same interval the largest integrated edge force changed from 3.097 to
+3.084\,kN. The near constancy of this force would give a misleading indication of convergence
+of the local stresses.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/mesh.pdf}
+\caption{Mesh refinement at $t=25$\,mm. The unilateral curve refers to E--W contact. (a) The
+dotted line indicates $f_-/\sigma_b=1.5$. (b) Maximum line force over the array, normalised by
+$qL$. The force at an individual node is divided by its tributary length.}
+\label{fig:mesh}
+\end{figure}
+
+For comparison with thickness estimates based on a fixed span, define
+\begin{equation}
+ c_b=\frac{\sigma_b t^2}{qL^2},\qquad c_v=\frac{\max |v|}{qL},\qquad
+ f_{\mathrm{allow}}=\frac{f_-}{1.5}.
+ \label{eq:coeff}
+\end{equation}
+Here $c_b$ refers to the plate over the depression and $c_v$ to the largest line force
+anywhere in the array. Separate maxima were taken at $n=8$ over the two moduli and thicknesses
+of 15, 25, 40, 60, 90 and 130\,mm. The maximum $c_b$ was 0.405 for bilateral contact, 0.727
+for unilateral E--W contact and 0.595 for free slip. The first and last maxima occurred at
+130\,mm, where the span-to-thickness ratio of 1.54 is outside the usual range of thin plate
+theory. The unilateral maximum occurred at 25\,mm.
+
+If the resultant on a tongue acts halfway along its projection, the bending moment per unit
+length at the root is $|v|t/8$. The corresponding section modulus is $(t/3)^2/6$ per unit
+length. Equating the nominal stresses to $f_{\mathrm{allow}}$ gives
+\begin{equation}
+ t_b=L\sqrt{\frac{c_b q}{f_{\mathrm{allow}}}},\qquad
+ t_k=\frac{6.75\,c_v qL}{f_{\mathrm{allow}}}.
+ \label{eq:size}
+\end{equation}
+Only the keyed units are subject to the second condition. The maximum $c_v$ for these units
+was 0.642 at 15\,mm and the higher modulus. Figure~\ref{fig:sizing} uses the larger of $t_b$
+and $t_k$ and holds the coefficients fixed as pressure and porosity vary.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/sizing.pdf}
+\caption{Conditional thickness estimates from Eq.~\eqref{eq:size} for the two applied
+pressures. The horizontal line indicates 25\,mm. Shading denotes extrapolation of the flexural
+fit above $p=0.293$. The two keyed profiles share a single curve.}
+\label{fig:sizing}
+\end{figure}
+
+At $p=0.20$ and $q=136.2$\,kPa, the keyed plate gives $t_b=18.53$\,mm and $t_k=14.69$\,mm.
+Substitution of the hexagonal width for $L$ alone increases $t_b$ to 19.91\,mm. A larger
+uncertainty arises from the treatment of the root. For the 25\,mm plate the nominal root
+stress increased from 4.55 to 8.41\,MPa between $n=6$ and $n=16$. Scaling the latter value
+inversely with thickness gives $25(8.41)/10.04=20.94$\,mm. Even the identity of the governing
+section thus depends on the discretisation. A finite contact width and root radius are
+required to interpret the line force near a corner.
+
+\section{Transient heating at an exposed joint}
+\label{sec:heat}
+
+\subsection{Thermal boundary conditions}
+
+A one-dimensional solution first establishes the penetration of heat beneath the upper
+surface. A two-dimensional calculation then permits the vertical face to exchange heat with
+the gas. The thermal calculations refer to a 50\,mm paver, initially at 250\,K, under a
+prescribed pulse of duration $\tau_p$.
+
+With depth $z$ measured into the paver and time denoted by $\tau$, the field equation and
+surface condition during the pulse are
+\begin{align}
+ \rho c_p(T)\frac{\partial T}{\partial \tau}
+ &=\frac{\partial}{\partial z}\left(\lambda\frac{\partial T}{\partial z}\right), \label{eq:field}\\
+ -\lambda\left.\frac{\partial T}{\partial z}\right|_{z=0}
+ &=h(T_g-T_s)-\epsilon\sigma_{\mathrm{SB}}(T_s^4-T_{\mathrm{sky}}^4).
+ \label{eq:boundary}
+\end{align}
+Here $\lambda$ is the conductivity, $c_p$ the specific heat, $T_s$ the surface temperature,
+$T_g$ an effective gas temperature and $\sigma_{\mathrm{SB}}$ the Stefan--Boltzmann constant.
+Absolute temperatures enter Eq.~\eqref{eq:boundary}. A powder emittance of 0.90 \cite{gaier}
+was adopted for $\epsilon$ in the absence of a value for the consolidated surface. The
+radiative term, with $T_{\mathrm{sky}}=3$\,K, remains active during 60\,s of cooling.
+Radiation from the vehicle is omitted.
+
+The four launch temperatures in Mount et al.\ \cite{mount} were interpreted as values of $T_g$
+at radial distances $r$ from the exhaust axis (Table~\ref{tab:temperatures}). Treating the
+peak flux for the 45 tonne vehicle in their Table~2 as a cold-wall flux at $r=0.7$\,m gives
+\begin{equation}
+ h=\frac{19.8788\times10^6}{3673.15-250}
+   =5807\,\mathrm{W\,m^{-2}\,K^{-1}} .
+ \label{eq:film}
+\end{equation}
+The same $h$ is used at all four radii. The constant film coefficient and rectangular pulse of
+duration $\tau_p=10$\,s are assumptions. The source considers a first heating interval of
+60\,s. The mechanical and thermal loads represent separate vehicle cases.
+
+The underlying 50\,mm of soil has a density of 1800\,kg\,m$^{-3}$, a conductivity of
+0.0034\,W\,m$^{-1}$\,K$^{-1}$ and an insulated base. The initial soil temperature is 250\,K.
+Perfect thermal contact was assumed, with conduction across the interface evaluated from the
+two adjacent half-cell resistances in series. Both materials use the heat capacity relation
+for lunar soil \cite{hayne}, held at its 400\,K value above that temperature. The paver
+conductivity at $p=0.20$ is fixed at its room-temperature value of
+1.10\,W\,m$^{-1}$\,K$^{-1}$. The numerical treatment of the first few micrometres is described
+in Appendix~\ref{app:heat}.
+
+\subsection{Surface temperature and depth of heating}
+
+The reference temperatures in Table~\ref{tab:temperatures} are from hot-stage microscopy of
+as-received EAC-1A simulant in argon \cite[Table~2]{gines}. The onset of shrinkage occurred at
+$1094\pm4\C$, and rounding of the specimen corners, taken as the onset of softening, at
+$1131\pm15\C$. The uncertainties are reported standard deviations. The state of consolidation,
+heating rate and atmosphere differ from those of the proposed paving unit. The times tabulated
+below indicate passage through the two mean temperatures. They do not establish the kinetics
+of either process.
+
+\begin{table}[htbp]
+\centering
+\caption{Surface maxima and first crossings of the microscopy means for $p=0.20$,
+$\tau_p=10$\,s. A dash indicates no crossing. At depth $z_{10}$ the rise at the end of the
+pulse is 10\% of the surface rise.}
+\label{tab:temperatures}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule $r$ (m)& $T_g$ ($^\circ$C)& Peak ($^\circ$C)& Time to $1094\C$ (s)& Time to $1131\C$ (s)& $z_{10}$ (mm)\\\midrule
+0.7&3400&2640.0&0.01075&0.01180&5.33\\
+1.0&2100&1836.5&0.05026&0.05747&5.35\\
+1.3&1200&1112.9&5.249&--&5.41\\
+1.7&800&753.0&--&--&5.48\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/profiles.pdf}
+\caption{One-dimensional temperature field at four radial positions. (a) Heating and radiative
+cooling. (b) Profiles at $\tau=10$\,s. Phase change is omitted throughout, including the
+high-temperature portions of the two innermost profiles.}
+\label{fig:profiles}
+\end{figure}
+
+At 1.3\,m the surface reached $1112.9\C$ and exceeded the shrinkage mean after 5.25\,s. The
+greatest depth reaching the shrinkage mean was only 65.5\,$\mu$m, whereas $z_{10}$ was
+5.41\,mm (Fig.~\ref{fig:profiles}). An appreciable temperature gradient extends several
+millimetres into the paver even when the region above the reference temperature is confined to
+a small fraction of a millimetre. At 0.7 and 1.0\,m both means are crossed within 0.06\,s.
+Subsequent temperatures at these radii are extrapolations of a solid-state heat balance that
+omits latent heat, mass loss and changes in surface geometry.
+
+\subsection{Influence of pulse duration and material properties}
+
+At 1.3\,m, shortening the exposure from 10 to 5\,s reduced the peak to $1092\C$. Extending it
+to 60\,s raised the peak to $1142\C$. A change in duration alone thus traversed the entire
+interval between the two microscopy means. Increasing the local film coefficient by 50\% at
+fixed duration gave the first crossing of the softening mean at 6.35\,s. Recalibration of $h$
+from the peak fluxes for vehicles of 10 to 100 tonnes \cite{mount} produced a smaller range of
+temperatures (Table~\ref{tab:boundary}).
+
+\begin{table}[htbp]
+\centering
+\caption{Surface temperature at $r=1.3$\,m and $p=0.20$. The flux and local multiplier series
+both vary the coefficient in Eq.~\eqref{eq:film}. All series except the first use a 10\,s
+pulse.}
+\label{tab:boundary}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule Variable changed & Values & Surface peaks ($^\circ$C)\\\midrule
+Duration (s) & 2, 5, 10, 60 & 1052, 1092, 1113, 1142\\
+Core flux (MW\,m$^{-2}$) & 12.555, 19.879, 21.523 & 1070, 1113, 1119\\
+Local $h$ / reference $h$ & 0.50, 0.75, 1.25, 1.50 & 1042, 1088, 1129, 1140\\
+Material combinations & 18 cases, Fig.~\ref{fig:heat_controls}b & 1103 to 1121\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/heat_controls.pdf}
+\caption{Surface temperature at 1.3\,m. Shading spans the two microscopy means. (a) Dependence
+on pulse length. (b) Effect of heat capacity and conductivity at $\tau_p=10$\,s. Dashed, solid
+and dotted lines correspond to $\epsilon=0.8$, 0.9 and 1.0, respectively.}
+\label{fig:heat_controls}
+\end{figure}
+
+The influence of heat storage was examined by increasing the high-temperature heat capacity,
+motivated by the variation reported for processed CUG-1A \cite[Fig.~6b]{liu}. The assumed
+multiplier increases linearly from 1 at 400\,K to 1.2 at 1000\,K and remains constant
+thereafter. At $p=0.20$, combining the two heat capacities with three conductivities (0.88,
+1.10 and 1.32\,W\,m$^{-1}$\,K$^{-1}$) and three emissivities gave peaks between 1103 and
+$1121\C$ (Fig.~\ref{fig:heat_controls}). This range depends on the perturbations selected.
+
+The effect differs for low porosity. At $p=0.05$ the change in heat capacity reduces the peak
+from 1096.4 to $1093.4\C$ (Fig.~\ref{fig:limits}a). Although these values straddle the
+shrinkage mean, both lie within one reported standard deviation of it. They also require
+extrapolation of conductivity below the lowest measured porosity. At $p=0.014$ and 0.40 the
+reference peaks were 1091.8 and $1129.7\C$, respectively.
+
+\subsection{Thermal stress and side exposure}
+
+At $r=1.7$\,m the calculated surface remains below both microscopy means. The temperature
+profile is nevertheless strongly nonlinear. In a homogeneous plate free to extend and curve,
+the uniform and linear components of temperature rise $\Delta T$ can be accommodated without
+stress. With $z_c=z-t/2$ and tension taken as positive, the remaining equibiaxial stress is
+\begin{equation}
+ \sigma_T(z)=\frac{E\alpha}{1-\nu}
+ \left[\overline{\Delta T}
+ +z_c\frac{\int_0^t z_c\Delta T\,\mathrm{d}z}
+              {\int_0^t z_c^2\,\mathrm{d}z}
+ -\Delta T(z)\right] .
+ \label{eq:stress}
+\end{equation}
+The overbar denotes a thickness average. Use of the same cell weights in both integrals and in
+the force and moment sums gives zero resultant force and moment. The coefficient of expansion
+$\alpha$ was taken as $11.0\times10^{-6}$\,K$^{-1}$. The calculation neglects cracking,
+relaxation and changes of elastic properties with temperature.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/limits.pdf}
+\caption{Porosity dependence of (a) surface temperature at 1.3\,m and (b) the ratio of reduced
+compressive strength to peak compressive stress at 1.7\,m. Shading in (a) marks extrapolation
+of conductivity. Both modulus estimates in (b) are extrapolated above 11.78\% porosity.}
+\label{fig:limits}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Extrema of Eq.~\eqref{eq:stress} at 1.7\,m over 10\,s of heating and 60\,s of
+cooling. Ratios use room-temperature strengths reduced by one log residual standard deviation.
+Flexural strength is used as an estimate of tensile resistance.}
+\label{tab:stress}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Modulus & Tension (MPa) & Compression (MPa)& Tensile ratio & Compression ratio\\\midrule
+3.33 GPa &5.10&32.48&2.95&1.62\\
+30.49 GPa &46.75&297.55&0.32&0.18\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Maximum compression occurred at approximately 2.20\,s in the first cell, 5\,$\mu$m below the
+surface, at $711\C$. Maximum tension occurred at 10\,s at a depth of 9.48\,mm where the
+material temperature was still $-17.6\C$. At fixed temperature the stresses in
+Eq.~\eqref{eq:stress} are proportional to $E$. The factor of 9.16 between the moduli
+consequently changes both strength comparisons in Table~\ref{tab:stress}. Even for the lower
+modulus, varying $\alpha$ between 10.9 and 12.2 millionths per kelvin changes the compression
+ratio from 1.64 to 1.46. The expansion coefficients for CUG-1A refer to temperatures below
+900\,K \cite{liu}, whereas the calculated surface temperature reaches 1026\,K.
+
+Strength measured after cooling would not establish the resistance of the hot layer at peak
+compression.
+
+The preceding calculation assumes uniform exposure in plan. To estimate the effect of gas
+entering a joint, the heat balance was solved over a 30\,mm square section at a corner, with
+the two far boundaries insulated. The vertical face was either insulated or subjected to the
+same boundary condition as the upper surface. At a point 3\,mm from both surfaces the
+temperatures after 10\,s were 250.8 and $426.9\C$, respectively (Fig.~\ref{fig:corner}).
+Bilinear interpolation at the same physical point on meshes of 54 and 107 cells per side
+changed either temperature by less than $0.1\C$. The difference of $176\C$ reflects the
+assumed extent of exposure. The one-dimensional stress solution cannot be applied locally to
+this corner field.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/corner.pdf}
+\caption{Temperature in the upper corner adjacent to a vertical joint at $r=1.7$\,m after
+10\,s. The top face is heated in both sections. Only (b) receives heat through the left face.
+Dots locate the common comparison point.}
+\label{fig:corner}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Lateral restraint and foundation response}
+
+For a frictionless face inclined at $20^\circ$ to the vertical, a vertical reaction $V$
+requires a horizontal component $H=V\cot20^\circ$. The 3.09\,kN west edge reaction of the
+25\,mm E--W plate would require 8.49\,kN of horizontal force at that interface. In the framed
+assemblies studied in Refs.~\cite{williams,feldfogel} the restraint is part of the
+experimental or numerical arrangement. In Eq.~\eqref{eq:joint} it is implicit. For the 50\,mm
+plate the west and east reactions are 3.096 and 3.050\,kN. Even if the two horizontal
+components oppose one another, their difference, $(3.096-3.050)\cot20^\circ\simeq0.126$\,kN,
+requires an additional reaction on the central unit. Friction at the base is one possible
+source. Its mobilisation and the transmission of thrust to the perimeter would require a
+solution of in-plane equilibrium.
+
+A horizontal clearance of 2\,mm permits $2/\tan20^\circ=5.49$\,mm of relative vertical travel
+before engagement if lateral motion is prevented. Allowing this travel increased the mean
+settlement of the 25\,mm E--W plate from 88.0 to 99.3\,mm. With the clearance retained and
+$K_j$ reduced by a factor of 100, the E--W and N--S stresses were 9.56 and 6.87\,MPa,
+respectively. The orientation effect persisted, although the maximum vertical step at an
+interface of the E--W plate exceeded 17\,mm. The available bearing area after a step of this
+magnitude is unknown.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of the 25\,mm plate to support, joint stiffness and loaded area. The two
+ratios are $f_-/\sigma_b$. The last column is mean settlement for unilateral E--W contact. The
+circular footprint uses the enlarged array.}
+\label{tab:support}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Configuration & Bilateral & E--W & $\bar w$ (mm)\\\midrule
+Reference patch, 80\% gap &3.03&1.52&88.0\\
+60\% gap &3.35&1.81&80.4\\
+90\% gap &2.97&1.43&92.3\\
+Ground stiffness 2.8 MN\,m$^{-3}$ &3.03&1.52&68.2\\
+Joint stiffness divided by 100 &2.77&1.56&88.3\\
+$7\times7$ patch, straight pressure edge &2.87&1.50&77.0\\
+$7\times7$ patch, circular footprint &3.08&1.53&92.5\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:support} shows that increasing $k_s$ from 2.167 to 2.8\,MN\,m$^{-3}$ reduced
+the unilateral settlement by almost 20\,mm with little change in $\sigma_b$. In contrast,
+permitting renewed ground contact at a depth of 25\,mm reduced the same stress by 73\%
+(Sect.~\ref{sec:recontact}). The geometry of the depression and the evolution of the loaded
+area consequently enter the interpretation of a measured foundation modulus. Large
+irreversible settlements, changes in relative density and lateral interaction in the soil
+\cite{source} are excluded from Eq.~\eqref{eq:soil}.
+
+\subsection{Implications for testing}
+
+A foundation test should first establish the pressure--settlement curve, residual displacement
+on unloading and depth at which contact resumes. An experiment on the 50\,mm plate could then
+distinguish the two orientations by measuring the vertical reactions at each edge as the
+contact pattern is reversed over a removable strip in the bed. The computed transfer fraction
+changes by only 0.53 percentage points, from 72.09\% to 71.56\%. The combined north and south
+reaction, by contrast, increases from zero to 6.10\,kN. An instrumented perimeter frame could
+measure the horizontal thrust separately. Settlement relative to the floor and residual
+displacement on unloading would indicate whether the open-depression solution applies.
+
+The material measurements needed for interpreting such a test depend on the manufacturing
+process. For the 50\,mm plate, using the three-group extrapolation of 2.15\,MPa in place of
+the four-group estimate gives ratios of 1.71 for bilateral contact and 0.87 for unilateral
+E--W contact. At the same assumed ratio of 1.5, N--S contact and free slip also fall below the
+target, with ratios of 1.20 and 1.06. The three-group calculation uses an extrapolated mean,
+whereas $f_-$ is a reduced strength. Flexural tests near $p=0.20$ with direct strain
+measurement would constrain both the strength interpolation and the modulus more closely than
+another low-porosity group. Specimens from the same batch could then be heated with the joint
+face alternately shielded and exposed. Temperature measurements at the point shown in
+Fig.~\ref{fig:corner}, accompanied by a measurement of incident heat flux, would distinguish
+the two limiting thermal boundary conditions. Measurements of hot strength during heating and
+of retained strength after cooling would address different stages of pad use.
+
+\section{Conclusions}
+
+For a 200\,mm wide depression beneath a 250\,mm paving unit, the fraction of load transferred
+across the joints did not determine the maximum bending stress. With a 50\,mm plate the
+largest stress occurred when the neighbouring units supported the same two edges as the
+remaining ground strips. Interchanging the supporting pair reduced the stress from 2.47 to
+1.79\,MPa. Free slip gave an intermediate value of 2.02\,MPa. A comparison based on total load
+transfer would miss this reversal.
+
+The inclined faces require lateral restraint. When the floor was 100\,mm below the bearing
+strips, the 25\,mm plate with free slip remained in contact with it and developed less bending
+stress than either inclined arrangement. For the open depression, refining the E--W mesh from
+$6\times6$ to $16\times16$ elements reduced the strength-to-stress ratio from 1.537 to 1.469,
+below the assumed threshold of 1.5. These calculations provide no basis for prescribing a
+minimum construction thickness.
+
+Under the assumed 10\,s exposure at 1.7\,m, heating the vertical face raised the temperature
+3\,mm inside the corner by $176\C$. The extent of gas penetration into a real joint remains
+undetermined. A thermal qualification of the paving would require a measured exposure history
+and temperature-dependent properties of the consolidated material.
+
+\appendix
+\section{Numerical verification}
+\label{app:checks}
+
+\subsection{Plate solutions}
+
+Table~\ref{tab:formula} summarises numerical verification. Physical validation requires
+experiments. For the two-block comparison let $K=k_sL^2$ be the vertical stiffness of the bed
+beneath each rigid square and $S$ the total connecting stiffness. Translation and rotation
+contribute $V/K$ and $3V/K$ to the displacement of a loaded edge under a force $V$. The
+relative displacement under a centred load $P$ on one block is therefore $(P-8V)/K$.
+Substituting $V=S(P-8V)/K$ gives $V/P=S/(K+8S)$. The reference permits tension in the bed to
+preserve full contact.
+
+For a finite depression, the active floor springs contribute both a diagonal stiffness
+$k_sA_{r,i}$ and a load offset $k_sA_{r,i}d$. The active set is updated until the computed
+displacements satisfy Eq.~\eqref{eq:soil}. After removal of the offsets the largest relative
+vertical imbalance across the 168 depth calculations was $1.02\times10^{-7}$ or less.
+
+\begin{table}[htbp]
+\centering
+\caption{Ratio of the computed quantity to the reference solution for simplified plate and
+interface problems. The largest absolute difference from unity is 0.0322.}
+\label{tab:formula}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule Reference problem & Quantity compared & FE / reference\\\midrule
+Simply supported square & Centre deflection & 0.9981\\
+Simply supported square & Centre bending stress & 0.9931\\
+Point load on an elastic foundation & Central displacement & 1.0043\\
+Half-loaded tile with lift-off & Bending stress & 0.9678\\
+Unsupported span & Beam bending stress & 0.9922\\
+Two blocks coupled at an edge & Fraction transferred & 1.0057\\\bottomrule
+\end{tabular*}
+\end{table}
+
+For an independent check on transverse shear, all four contact arrangements were reanalysed
+with four-node Reissner--Mindlin plates using mixed interpolation \cite{mitc}. With rotations
+$\symbf{\beta}$ the shear strain is $\nabla w-\symbf{\beta}$. Tangential components sampled at
+opposite edge midpoints were interpolated across the element with $2\times2$ Gauss integration
+and shear correction $5/6$. The foundation and joint algorithm was unchanged. Across the 24
+comparisons at $t=25$ and 50\,mm and $n=8$, 12 and 16, the largest change in $\sigma_b$ was
+3.92\%. At $t=25$\,mm and $n=16$ the E--W strength ratios were 1.47 and 1.48 for the Kirchhoff
+and Reissner--Mindlin plates, respectively. For both plate theories at both thicknesses and on
+all three meshes, $\sigma_b$ increased in the order bilateral, N--S, free slip, E--W for the
+open depression. The maximum nonzero line force differed by up to 24.1\% between theories.
+Differences between elements include the effects of interpolation as well as shear
+deformation.
+
+\subsection{Heat conduction}
+\label{app:heat}
+
+The reference finite volume grid comprises 113 cells in the paver and ten in the soil. The
+first thickness is 10\,$\mu$m and successive thicknesses increase by 5\%. The final remainder
+is merged into the preceding cell. The heat flux follows from the nonlinear surface balance
+over the first half cell. Surface histories and crossing times use linear extrapolation from
+the first two cell centres. The backward differentiation method starts with a step of
+$10^{-6}$\,s and relative and absolute tolerances of $10^{-6}$ and $10^{-4}$\,K, respectively.
+At $\tau_p$ the heating solution is terminated and the final state is used to initialise
+cooling. Root finding locates the first crossing of each reference temperature independently
+of the output times.
+
+\begin{table}[htbp]
+\centering
+\caption{Thermal discretisation study. Subscripts indicate radius in metres. The columns give
+paver cell count, first times to $1094\C$, maximum depth reaching $1094\C$ and peak
+compressive stress magnitude for $E=30.49$\,GPa. Extra digits distinguish discretisations.}
+\label{tab:refine}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Run & Cells & $\tau_{0.7}$ (ms) & $\tau_{1.3}$ (s) & $z_{1.3}$ ($\mu$m) & $\sigma_{1.7}$ (MPa)\\\midrule
+Coarse &58&10.982&5.2449&65.58&296.61\\
+Reference &113&10.751&5.2490&65.48&297.55\\
+Fine &224&10.695&5.2501&65.45&298.02\\
+Time A &113&10.751&5.2490&65.48&297.55\\
+Time B &113&10.751&5.2490&65.48&297.55\\\bottomrule
+\end{tabular*}
+\end{table}
+
+The coarse and fine grids (Table~\ref{tab:refine}) start at 20 and 5\,$\mu$m with growth
+factors 1.10 and 1.025. Runs A and B tighten both tolerances by factors of ten and one hundred
+and limit the maximum step to 0.2 and 0.05\,s.
+
+For a semi-infinite solid of constant properties subject to flux $q''$, the analytical surface
+rise is $2q''\sqrt{\tau/\pi}/\sqrt{\lambda\rho c_p}$ \cite{heatbook}. Discrepancies for this
+solution and the corresponding convective solution were below 1\% at the comparison times.
+With an insulated base and no radiation, a 10\,s flux of 0.5\,MW\,m$^{-2}$ supplied
+5\,MJ\,m$^{-2}$. The stored energy was 4\,999\,997\,J\,m$^{-2}$ (relative imbalance
+$5.7\times10^{-7}$).
+
+\begin{samepage}
+\section*{Data and code availability}
+The accompanying source archive contains the property data, solvers and plotting scripts.
+Signed edge reactions, depression depth studies and plate comparisons are tabulated in
+\texttt{edge\_forces.csv}, \texttt{recontact.csv} and \texttt{plate\_control.csv}. The
+deformation sequence interpolates eleven static load states.\par
+\end{samepage}
+
+\begin{thebibliography}{99}
+\footnotesize\raggedright
+\bibitem{mount} E. Mount, M. Hollister, C. McNichol et al. Lunar landing and launching pad
+design considerations using ISRU materials. \textit{Acta Astronautica} 240 (2026), 165–182.
+\href{https://ntrs.nasa.gov/citations/20250011152}{NASA manuscript, 2 Dec 2025}, Tables 2, 4,
+5 and §3.5. \doi{10.1016/j.actaastro.2025.11.071}.
+\bibitem{jehn} I. E. Jehn and C. B. Dreyer. A design methodology for flat slab lunar landing
+and launch pad systems. \textit{Acta Astronautica} 231 (2025), 175–192.
+\doi{10.1016/j.actaastro.2025.02.046}.
+\bibitem{pave} J.-C. Ginés-Palomares et al. Laser melting manufacturing of large elements of
+lunar regolith simulant for paving on the Moon. \textit{Scientific Reports} 13 (2023), 15593.
+\doi{10.1038/s41598-023-42008-1}.
+\bibitem{dyskin} A. V. Dyskin et al. A new concept in design of materials and structures:
+assemblies of interlocked tetrahedron-shaped elements. \textit{Scripta Materialia} 44 (2001),
+2689–2694. \doi{10.1016/S1359-6462(01)00968-X}.
+\bibitem{williams} A. Williams and T. Siegmund. Mechanics of topologically interlocked
+material systems under point load: Archimedean and Laves tiling. \textit{International Journal
+of Mechanical Sciences} 190 (2021), 106016. \doi{10.1016/j.ijmecsci.2020.106016}.
+\bibitem{feldfogel} S. Feldfogel, K. Karapiperis, J. Andrade and D. S. Kammer. Failure of
+topologically interlocked structures --- a Level-Set-DEM approach. \textit{European Journal of
+Mechanics A/Solids} 103 (2024), 105156. \doi{10.1016/j.euromechsol.2023.105156}.
+\bibitem{rogers} W. F. Rogers. \textit{Apollo Experience Report: Lunar Module Landing Gear
+Subsystem}. \href{https://ntrs.nasa.gov/citations/19720018253}{NASA TN D-6850} (1972). Footpad
+structural test requirement.
+\bibitem{fateri} M. Fateri et al. Thermal properties of processed lunar regolith simulant.
+\textit{International Journal of Applied Ceramic Technology} 16 (2019), 2419–2428.
+\doi{10.1111/ijac.13267}.
+\bibitem{liu} Y. Liu et al. Boosting the mechanical and thermal properties of CUG-1A lunar
+regolith simulant by spark plasma sintering. \textit{Crystals} 14 (2024), 1022, Table 2 and
+Fig. 6. \doi{10.3390/cryst14121022}.
+\bibitem{indyk} S. J. Indyk. \textit{Structural members produced from unrefined lunar
+regolith, a structural assessment}. MS thesis, Rutgers University (2015), Tables 4-11, 4-15
+and 5-1. Related journal article with H. Benaroya, \doi{10.1016/j.actaastro.2017.09.018}.
+\bibitem{gual} T. Gualtieri and A. Bandyopadhyay. Compressive deformation of porous lunar
+regolith. \textit{Materials Letters} 143 (2015), 276–278. \doi{10.1016/j.matlet.2014.11.153}.
+\bibitem{azami} M. Azami et al. A comprehensive review of lunar-based manufacturing and
+construction (2024). \href{https://arxiv.org/abs/2408.05823}{arXiv:2408.05823}. Secondary
+source for selected powder-bed data.
+\bibitem{rysh} E. Ryshkewitch. Compression strength of porous sintered alumina and zirconia.
+\textit{Journal of the American Ceramic Society} 36 (1953), 65–68.
+\doi{10.1111/j.1151-2916.1953.tb12837.x}.
+\bibitem{plates} S. Timoshenko and S. Woinowsky-Krieger. \textit{Theory of Plates and Shells},
+2nd ed. McGraw-Hill (1959). Thin-plate bending and simply supported rectangular plates.
+\bibitem{gaier} J. R. Gaier, K. W. Street and R. J. Gustafson. Measurement of the solar
+absorptance and thermal emittance of lunar simulants.
+\href{https://ntrs.nasa.gov/citations/20100025839}{NASA NTRS 20100025839} (2010).
+\bibitem{hayne} P. O. Hayne et al. Global regolith thermophysical properties of the Moon from
+the Diviner Lunar Radiometer Experiment. \textit{JGR Planets} 122 (2017), 2371–2400.
+\doi{10.1002/2017JE005387}.
+\bibitem{gines} J.-C. Ginés-Palomares et al. Material aspects of sintering of EAC-1A lunar
+regolith simulant. \textit{Scientific Reports} 13 (2023), 23053, Table 2.
+\doi{10.1038/s41598-023-50391-y}.
+\bibitem{source} W. D. Carrier III, G. R. Olhoeft and W. Mendell. Physical properties of the
+lunar surface. In G. Heiken et al., eds.,
+\href{https://www.lpi.usra.edu/publications/books/lunar_sourcebook/pdf/Chapter09.pdf}{\textit{Lunar
+Sourcebook}, ch. 9}. Cambridge University Press (1991).
+\bibitem{mitc} K.-J. Bathe and E. N. Dvorkin. A four-node plate bending element based on
+Mindlin/Reissner plate theory and a mixed interpolation. \textit{International Journal for
+Numerical Methods in Engineering} 21 (1985), 367–383. \doi{10.1002/nme.1620210213}.
+\bibitem{heatbook} H. S. Carslaw and J. C. Jaeger. \textit{Conduction of Heat in Solids}, 2nd
+ed. Oxford University Press (1959). Semi-infinite solids with a prescribed flux or convection.
+\end{thebibliography}
+\end{document}
+

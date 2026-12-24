@@ -33,19 +33,24 @@ class FootpadLoad:
         return self.force / (np.pi * self.diameter**2 / 4.0)
 
 
+PRODUCTION_N = 8             # elements along each paver edge
+VOID_PAVER = 7               # zero-based (1,1) on the 6 x 3 patch
+VOID_FRACTION = 0.80
+BALANCE_TOL = 1e-7           # absolute patch imbalance relative to applied load
+RESIDUAL_TOL = 1e-7          # peak nodal residual relative to applied load
 PSI = 6894.76
 # Apollo Lunar Module: footpad 37 in diameter, built to take 12 lb/in2 (Rogers 1972, NASA TN D-6850).
 LM = FootpadLoad("Apollo LM class (footpad design pressure)", 12 * PSI * np.pi * (37 * 0.0254) ** 2 / 4,
                  37 * 0.0254, "12 psi on a 37 in footpad; Rogers (1972)")
-# Mount et al. (2025): 50 ton (50,800 kg) lander, whole weight on one 1 m footpad, impact factor 1.3.
-HEAVY = FootpadLoad("50 t lander, one-leg touchdown", 50800 * G_MOON * 1.3, 1.0,
+# Mount et al. (2025): 50.8 t (50,800 kg) lander, whole weight on one 1 m footpad, impact factor 1.3.
+HEAVY = FootpadLoad("50.8 t lander, single footpad", 50800 * G_MOON * 1.3, 1.0,
                     "mass x lunar g x 1.3; Mount et al. (2025) Table 5")
 LOADS = {"LM": LM, "HEAVY": HEAVY}
 
 # Modulus of subgrade reaction k (Pa/m): pressure needed per metre of settlement.
 K_UNDISTURBED = 800e3     # average from 776 astronaut bootprints (Lunar Sourcebook p. 519)
 K_UNDISTURBED_95 = 200e3  # 95 % confidence value recommended by the Sourcebook
-K_COMPACTED = 2167e3      # simulant at 80 % relative density (Mount et al. 2026, Table 4)
+K_COMPACTED = 2167e3      # simulant at 80 % relative density (Mount et al. 2025, Table 4)
 K_COMPACTED_RANGE = (1667e3, 2800e3)  # 70 % to 90 % relative density (same table)
 Q_ULT_1M = 6000e3         # Pa, ultimate bearing capacity of a 1 m footing (Sourcebook p. 517)
 SF_REQUIRED = 1.5         # allowable tension = 2/3 of strength, as in Mount et al. (2025)
@@ -70,7 +75,7 @@ def settlement(pressure, k):
 
 def void_span_stress(q, span, t):
     """Paver bridging a void as a simply supported one-way strip under pressure q.
-    M = q L^2 / 8 per unit width, stress = 6 M / t^2. Conservative: support at the very edges."""
+    M = q L^2 / 8 per unit width, stress = 6 M / t^2. Support at the two edges."""
     return 0.75 * q * span**2 / t**2
 
 
@@ -202,6 +207,11 @@ class PatchResult:
     iterations: int
     load_by_paver: np.ndarray
     reaction_by_paver: np.ndarray
+    sigma_element: np.ndarray   # [paver, iy, ix], absolute principal surface peak (Pa)
+    converged: bool
+    balance_error: float        # |sum R - sum F| / sum |F|
+    residual_error: float       # largest nodal residual / total absolute load
+    edge_transfer_max: float    # highest absolute net transfer across one full edge (N)
 
 
 class PaverPatch:
@@ -213,8 +223,20 @@ class PaverPatch:
     """
 
     def __init__(self, npx, npy, side, t, E, nu, k, joint="two-way", ks_line=None, n=4,
-                 self_weight=0.0, edge="free"):
+                 self_weight=0.0, edge="free", joint_gap=0.0, reverse_pattern=False):
         self.npx, self.npy, self.L, self.t, self.E, self.nu = npx, npy, side, t, E, nu
+        if joint not in ("none", "one-way", "two-way"):
+            raise ValueError("Unknown joint mode")
+        if min(npx, npy, side, t, E, k, n) <= 0 or not -1 < nu < 0.5:
+            raise ValueError("Invalid patch dimensions or elastic parameters")
+        if edge != "free":
+            raise ValueError("Only free edges are implemented")
+        if joint_gap < 0 or (joint != "one-way" and (joint_gap or reverse_pattern)):
+            raise ValueError("Only one-way joints can have free travel or reversed orientation")
+        if ks_line is not None and ks_line < 0:
+            raise ValueError("Joint stiffness cannot be negative")
+        self.joint_gap = joint_gap  # vertical free travel (m)
+        self.reverse_pattern = reverse_pattern
         self.n, self.joint = n, joint
         self.h = side / n
         self.D = flexural_rigidity(E, t, nu)
@@ -222,17 +244,12 @@ class PaverPatch:
         npn = (n + 1) ** 2
         self.npn = npn
         self.nn = npx * npy * npn
-        xy = np.zeros((self.nn, 2))
-        pav = np.zeros(self.nn, dtype=int)
-        for py in range(npy):
-            for px in range(npx):
-                p = py * npx + px
-                for j in range(n + 1):
-                    for i in range(n + 1):
-                        g = p * npn + j * (n + 1) + i
-                        xy[g] = (px * side + i * self.h, py * side + j * self.h)
-                        pav[g] = p
-        self.xy, self.pav = xy, pav
+        self.pav, local = np.divmod(np.arange(self.nn), npn)
+        iy, ix = np.divmod(local, n + 1)
+        py, px = np.divmod(self.pav, npx)
+        self.xy = np.column_stack((px * side + ix * self.h, py * side + iy * self.h))
+        self._x_lo = self.xy[:, 0] - np.where(ix > 0, self.h / 2, 0.)
+        self._x_hi = self.xy[:, 0] + np.where(ix < n, self.h / 2, 0.)
         # tributary area and length factors for lumped springs
         wts = np.ones(n + 1)
         wts[0] = wts[-1] = 0.5
@@ -258,13 +275,13 @@ class PaverPatch:
                               base + (j + 1) * (n + 1) + i + 1, base + (j + 1) * (n + 1) + i]
 
     def _build_plate(self):
-        rows, cols, vals = [], [], []
-        for _, nd in self.elements():
-            dof = np.array([[3 * g, 3 * g + 1, 3 * g + 2] for g in nd]).ravel()
-            rows.append(np.repeat(dof, 12))
-            cols.append(np.tile(dof, 12))
-            vals.append(self.Ke.ravel())
-        self.Kp = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
+        nodes = np.arange(self.nn).reshape(-1, self.n + 1, self.n + 1)
+        base = nodes[:, :-1, :-1].reshape(-1, 1)
+        corners = base + np.array([0, 1, self.n + 2, self.n + 1])
+        dof = (3 * corners[:, :, None] + np.arange(3)).reshape(-1, 12)
+        self._dof = dof
+        self.Kp = sp.csr_matrix((np.tile(self.Ke.ravel(), len(dof)),
+                                 (dof.repeat(12, axis=1).ravel(), np.tile(dof, (1, 12)).ravel())),
                                 shape=(3 * self.nn, 3 * self.nn))
 
     def _build_joints(self, wts):
@@ -277,7 +294,7 @@ class PaverPatch:
         n = self.n
         for py in range(self.npy):
             for px in range(self.npx):
-                even = (px + py) % 2 == 0
+                even = (px + py) % 2 == int(self.reverse_pattern)
                 if px + 1 < self.npx:
                     mode = 0 if self.joint == "two-way" else (1 if even else -1)
                     for j in range(n + 1):
@@ -291,6 +308,25 @@ class PaverPatch:
         self.joints = J
 
     # ---- loads ----------------------------------------------------------
+    def _strip_fraction(self, left, right):
+        """Exact overlap with each clipped nodal area for a full-height strip."""
+        overlap = np.minimum(self._x_hi, right) - np.maximum(self._x_lo, left)
+        return np.maximum(overlap, 0.) / (self._x_hi - self._x_lo)
+
+    def strip_load(self, q, x_edge):
+        """Uniform pressure over x < x_edge, lumped on tributary areas."""
+        F = np.zeros(3 * self.nn)
+        F[::3] = q * self.trib[np.arange(self.nn) % self.npn] * self._strip_fraction(0., x_edge)
+        return F
+
+    def strip_support(self, paver, fraction=VOID_FRACTION):
+        """Retained area fraction for a centred, full-height loss of support."""
+        if not 0 <= fraction < 1 or not 0 <= paver < self.npx * self.npy:
+            raise ValueError("Invalid void width or paver index")
+        centre = (paver % self.npx + 0.5) * self.L
+        dx = fraction * self.L / 2
+        return np.where(self.pav == paver, 1. - self._strip_fraction(centre - dx, centre + dx), 1.)
+
     def pressure_load(self, q_func, sub=6):
         """Nodal loads for a pressure field q_func(x, y) in Pa.
 
@@ -327,7 +363,11 @@ class PaverPatch:
     def solve(self, F, support=None, max_iter=60, tensionless=True) -> PatchResult:
         """support: optional array (per node) multiplying the ground spring
         (0 = void under that node)."""
+        if max_iter < 1:
+            raise ValueError("max_iter must be positive")
         kf = self.kf * (1.0 if support is None else support)
+        if not np.all(np.isfinite(kf)) or (kf < 0).any():
+            raise ValueError("Spring multipliers must be finite and nonnegative")
         F = F.copy()
         F[0::3] += np.tile(self.trib, self.npx * self.npy) * self.self_weight
         ground_on = np.ones(self.nn, dtype=bool)
@@ -336,7 +376,16 @@ class PaverPatch:
         jb = np.array([j[1] for j in self.joints], dtype=int)
         jk = np.array([j[2] for j in self.joints], dtype=float)
         jm = np.array([j[3] for j in self.joints], dtype=int)
-        soft = 1e-9 * self.kf.max()   # tiny spring so a lifted-off block is not singular
+        # Regularise the step about the previous displacement, never about
+        # fixed ground. This vanishes at equilibrium, including after lift-off.
+        soft = 1e-5 * self.kf.max()
+        converged = False
+        u = np.zeros_like(F)
+        # Work with h*rotation so all solver unknowns are lengths. A change of
+        # contact set can leave a paver almost unconstrained. Minimise the
+        # piecewise quadratic energy along that Newton step before proceeding.
+        scaling = np.tile([1., 1. / self.h, 1. / self.h], self.nn)
+        S = sp.diags(scaling)
         for it in range(1, max_iter + 1):
             diag = np.zeros(3 * self.nn)
             diag[0::3] = np.where(ground_on, kf, 0.0) + soft
@@ -347,36 +396,80 @@ class PaverPatch:
                 K = K + sp.csr_matrix((np.concatenate([kk, kk, -kk, -kk]),
                                        (np.concatenate([a, b, a, b]), np.concatenate([a, b, b, a]))),
                                       shape=K.shape)
-            u = spla.spsolve(K.tocsc(), F)
-            w = u[0::3]
-            new_ground = (w > 0.0) if tensionless else ground_on
-            if len(ja):
-                rel = w[ja] - w[jb]
-                new_joint = (jm == 0) | ((jm == 1) & (rel > 0)) | ((jm == -1) & (rel < 0))
+            rhs = F.copy()
+            rhs[::3] += soft * u[::3]
+            if self.joint_gap:
+                offset = kk * jm * self.joint_gap
+                np.add.at(rhs, a, offset)
+                np.add.at(rhs, b, -offset)
+            candidate = scaling * spla.spsolve((S @ K @ S).tocsc(), scaling * rhs)
+            direction = candidate - u
+            dw = direction[::3]
+            dr = dw[ja] - dw[jb]
+            w0 = u[::3]
+            r0 = w0[ja] - w0[jb] - jm * self.joint_gap
+            curvature = direction @ (K @ direction)
+
+            def slope(alpha):
+                # K assumes the old active set. Correct its directional
+                # derivative wherever springs engage or release.
+                wa, ra = w0 + alpha * dw, r0 + alpha * dr
+                change = (alpha - 1.) * curvature
+                if tensionless:
+                    change += (kf * dw) @ (np.maximum(wa, 0.) - wa * ground_on)
+                active = (jm == 0) | (jm * ra > 0.)
+                return change + (jk * dr) @ (ra * active - ra * joint_on)
+
+            if slope(1.) > 0.:
+                lo, hi = 0., 1.
+                for _ in range(50):
+                    mid = (lo + hi) / 2.
+                    if slope(mid) > 0.:
+                        hi = mid
+                    else:
+                        lo = mid
+                u += hi * direction
             else:
-                new_joint = joint_on
-            if np.array_equal(new_ground, ground_on) and np.array_equal(new_joint, joint_on):
+                u = candidate
+            w = u[0::3]
+            if not np.isfinite(u).all():
+                raise ArithmeticError("Nonfinite displacement in contact solve")
+            # Test the actual unilateral laws, including joints which should
+            # have opened. Infinitesimal sign flips need not change the forces.
+            rel = w[ja] - w[jb] - jm * self.joint_gap
+            new_ground = (w > 0.) if tensionless else ground_on
+            new_joint = (jm == 0) | (jm * rel > 0.)
+            reaction = kf * np.where(new_ground, w, 0.)
+            force = jk * np.where(new_joint, rel, 0.)
+            residual = self.Kp @ u - F
+            residual[::3] += reaction
+            np.add.at(residual, 3 * ja, force)
+            np.add.at(residual, 3 * jb, -force)
+            # Slopes are dimensionless. Divide conjugate moments by h to
+            # express their residuals in newtons too.
+            residual.reshape(-1, 3)[:, 1:] /= self.h
+            Fw = F[::3]
+            scale = max(np.abs(Fw).sum(), 1.e-12)
+            balance = float(abs(reaction.sum() - Fw.sum()) / scale)
+            error = float(np.abs(residual).max() / scale)
+            if error <= RESIDUAL_TOL and balance <= BALANCE_TOL:
+                converged = True
                 break
             ground_on, joint_on = new_ground, new_joint
-        reaction = np.where(ground_on, kf, 0.0) * w
-        # bending stress at element centres
+
+        # Absolute extreme principal moment over both faces at each centre.
         npav = self.npx * self.npy
-        sig = np.zeros(npav)
-        for p, nd in self.elements():
-            dof = np.array([[3 * g, 3 * g + 1, 3 * g + 2] for g in nd]).ravel()
-            M = self.Dm @ (self.Bc @ u[dof])
-            mavg, rad = 0.5 * (M[0] + M[1]), np.hypot(0.5 * (M[0] - M[1]), M[2])
-            s = 6.0 * max(abs(mavg + rad), abs(mavg - rad)) / self.t**2
-            sig[p] = max(sig[p], s)
-        jf = 0.0
-        if len(ja):
-            force = np.where(joint_on, jk, 0.0) * np.abs(w[ja] - w[jb])
-            line = force / (jk / self.ks_line)
-            jf = float(line.max())
-        Fw = F[0::3]
+        mx, my, mxy = (self.Dm @ self.Bc) @ u[self._dof].T
+        magnitude = np.abs((mx + my) / 2.) + np.hypot((mx - my) / 2., mxy)
+        field = (6. * magnitude / self.t**2).reshape(npav, self.n, self.n)
+        sig = field.max(axis=(1, 2))
+        jf = float(self.ks_line * np.max(np.abs(np.where(new_joint, rel, 0.)), initial=0.))
+        transfers = force.reshape(-1, self.n + 1).sum(axis=1)
+        edge_max = float(np.abs(transfers).max(initial=0.))
         return PatchResult(w, self.xy, self.pav, float(sig.max()), sig, reaction, jf, float(Fw.sum()), it,
                            np.bincount(self.pav, weights=Fw, minlength=npav),
-                           np.bincount(self.pav, weights=reaction, minlength=npav))
+                           np.bincount(self.pav, weights=reaction, minlength=npav),
+                           field, converged, balance, error, edge_max)
 
 
 JOINT_MODE = {"hex_tg": "two-way", "square_tg": "two-way", "topological": "one-way", "dovetail": "none"}
@@ -385,38 +478,45 @@ JOINT_MODE = {"hex_tg": "two-way", "square_tg": "two-way", "topological": "one-w
 # --------------------------------------------------------------------------
 # Standard scenarios used in the study
 # --------------------------------------------------------------------------
-def run_scenarios(side, t, E, nu, k, q, joint, rho=0.0, n=8):
-    """Three load positions on a 6 x 3 patch, footpad edge taken as a straight
-    line because the footpad (about 1 m) is much wider than a paver.
+def void_case(side, t, E, nu, k, q, joint, rho=0.0, n=PRODUCTION_N, load_fraction=1.0,
+              *, ks_line=None, void_fraction=VOID_FRACTION, joint_gap=0., reverse_pattern=False):
+    """Return the patch, raw FE result and retained support for the gap case.
+
+    Only the pressure changes along a quasi-static load path. The self-weight
+    acts across the entire patch, including on the paver above the void.
+    """
+    if not 0 <= load_fraction <= 1:
+        raise ValueError("load_fraction must be in [0, 1]")
+    P = PaverPatch(6, 3, side, t, E, nu, k, joint, ks_line, n, rho * t * G_MOON,
+                   joint_gap=joint_gap, reverse_pattern=reverse_pattern)
+    support = P.strip_support(VOID_PAVER, void_fraction)
+    r = P.solve(P.strip_load(load_fraction * q, 3.0 * side), support)
+    return P, r, support
+
+
+def run_scenarios(side, t, E, nu, k, q, joint, rho=0.0, n=PRODUCTION_N):
+    """Three straight-edge load cases on a 6 x 3 patch.
 
     edge_mid   footpad edge across the middle of a paver (tilting, bending)
     edge_joint footpad edge along a joint (step between pavers, joint shear)
-    void       one fully loaded paver has lost the ground under its middle 80 %
-    Returns a dict of results per scenario.
+    void       a loaded paver loses support under its central 80% by width
     """
+    P, gap, _ = void_case(side, t, E, nu, k, q, joint, rho, n)
     out = {}
-    sw = rho * t * G_MOON
-    L = side
 
-    def patch():
-        return PaverPatch(6, 3, L, t, E, nu, k, joint=joint, n=n, self_weight=sw)
+    def summary(r):
+        return dict(sigma=r.sigma_max, joint=r.joint_force_max, w_max=float(r.w.max()),
+                    converged=r.converged, iterations=r.iterations, balance_error=r.balance_error,
+                    residual_error=r.residual_error, edge_transfer_max=r.edge_transfer_max)
 
-    for name, x_edge in (("edge_mid", 2.5 * L), ("edge_joint", 3.0 * L)):
-        P = patch()
-        r = P.solve(P.pressure_load(lambda x, y: q if x < x_edge else 0.0))
-        mid = np.isclose(P.xy[:, 1], 1.5 * L)                     # centre line of the middle row
-        a = r.w[mid & np.isclose(P.xy[:, 0], 3 * L) & (r.paver_of_node % 6 == 2)].mean()
-        b = r.w[mid & np.isclose(P.xy[:, 0], 3 * L) & (r.paver_of_node % 6 == 3)].mean()
-        out[name] = dict(sigma=r.sigma_max, joint=r.joint_force_max, step=abs(a - b),
-                         w_max=float(r.w.max()), uplift=float(-min(r.w.min(), 0.0)),
-                         converged=r.iterations < 60)
-    P = patch()
-    centre = 6 * 1 + 1                                              # paver (1, 1), fully under the load
-    x, y = P.xy[:, 0], P.xy[:, 1]
-    hole = (P.pav == centre) & (np.abs(x - 1.5 * L) < 0.4 * L + 1e-9)
-    support = np.where(hole, 0.0, 1.0)
-    r = P.solve(P.pressure_load(lambda x, y: q if x < 3.0 * L else 0.0), support=support)
-    out["void"] = dict(sigma=float(r.sigma_by_paver[centre]), joint=r.joint_force_max,
-                       shed=float(1 - r.reaction_by_paver[centre] / r.load_by_paver[centre]),
-                       w_max=float(r.w.max()), converged=r.iterations < 60)
+    for name, x_edge in (("edge_mid", 2.5 * side), ("edge_joint", 3.0 * side)):
+        r = P.solve(P.strip_load(q, x_edge))
+        # Average the nearest pair if the centre line falls between rows.
+        j = np.array([n // 2, (n + 1) // 2])
+        a, b = (r.w[P.node(px, 1, i, j)].mean() for px, i in ((2, n), (3, 0)))
+        out[name] = dict(summary(r), step=abs(a - b), uplift=float(-min(r.w.min(), 0.0)))
+    load = gap.load_by_paver[VOID_PAVER]
+    out["void"] = dict(summary(gap), sigma=float(gap.sigma_by_paver[VOID_PAVER]),
+                       sigma_patch=gap.sigma_max,
+                       shed=float(1 - gap.reaction_by_paver[VOID_PAVER] / load) if load else None)
     return out

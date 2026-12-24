@@ -5,7 +5,7 @@ import pytest
 import run_checks as study
 from pavers import structural as st
 
-# Bending coefficients as found by the finite-element runs (outputs/results.json).
+# Fixed synthetic coefficients to test the sizing algebra independently of the FE run.
 COEFF = {"none": {"c_slab": 0.72, "c_v": 0.0}, "two-way": {"c_slab": 0.41, "c_v": 0.53},
          "one-way": {"c_slab": 0.74, "c_v": 1.7}}
 
@@ -41,3 +41,20 @@ def test_critical_porosity_brackets_the_failure():
     pc = study.critical_porosity(0.025, "dovetail", st.HEAVY, COEFF)
     assert study.structural_sf(pc - 0.01, 0.025, "dovetail", st.HEAVY, COEFF) > st.SF_REQUIRED
     assert study.structural_sf(pc + 0.01, 0.025, "dovetail", st.HEAVY, COEFF) < st.SF_REQUIRED
+
+
+def test_equal_area_keyed_sizing_and_alternative_across_flats():
+    from pavers.geometry import equal_area_size
+    a = study.structural_min_thickness(.20, "square_tg", st.HEAVY, COEFF)
+    b = study.structural_min_thickness(.20, "hex_tg", st.HEAVY, COEFF)
+    assert a == pytest.approx(b)
+    assert study.structural_sf(.2, .025, "square_tg", st.HEAVY, COEFF) == pytest.approx(
+        study.structural_sf(.2, .025, "hex_tg", st.HEAVY, COEFF))
+    assert equal_area_size("hex_tg", .25**2) / .25 == pytest.approx(np.sqrt(2 / np.sqrt(3)))
+
+
+def test_crossing_is_continuous_and_censors_bounds():
+    pc = study.critical_porosity(.025, "dovetail", st.HEAVY, COEFF)
+    assert study.structural_sf(pc, .025, "dovetail", st.HEAVY, COEFF) == pytest.approx(st.SF_REQUIRED)
+    assert np.isnan(study.critical_porosity(.25, "dovetail", st.HEAVY, COEFF))
+    assert study.critical_porosity(.001, "dovetail", st.HEAVY, COEFF) == 0.

@@ -1,6 +1,7 @@
 """The heat solvers against exact textbook solutions."""
 import numpy as np
 import pytest
+from scipy.integrate import quad
 
 from pavers import material as mat, thermal as th
 
@@ -113,3 +114,98 @@ def test_plume_numbers_come_from_the_source_table():
     assert core.q_cold == pytest.approx(19.8788e6)
     assert core.T_gas == pytest.approx(3400 + 273.15)
     assert th.zone(1.7).T_gas < mat.T_SOFTEN < th.zone(1.3).T_gas
+
+
+@pytest.mark.parametrize("duration, n_out", [(2, 120), (10, 300), (60, 120)])
+def test_exact_cutoff_and_restart_independent_of_output_grid(duration, n_out):
+    pl = th.zone(1.3, duration=duration)
+    pulse = th.solve_1d(M, 0.05, pl, duration, n_out=5)
+    full = th.solve_1d(M, 0.05, pl, duration + 60, n_out=n_out)
+    sparse = th.solve_1d(M, 0.05, pl, duration + 60, n_out=3)
+    assert np.all(np.diff(full.t) > 0)
+    assert np.count_nonzero(full.t == duration) == 1
+    i = np.searchsorted(full.t, duration)
+    assert full.T[i] == pytest.approx(pulse.T[-1], abs=1e-8)
+    assert full.T[-1] == pytest.approx(sparse.T[-1], abs=1e-8)
+    assert full.first_crossings == pytest.approx(sparse.first_crossings, abs=1e-8)
+    assert full.surface[i] == max(full.surface)
+
+
+def test_solver_events_match_constant_flux_crossing_without_dense_sampling():
+    q = 2.0e6
+    result = th.solve_1d(M, 0.05, None, 2.0, ground=False, radiate=False, cp_const=CP,
+                         q_const=q, n_out=2)
+    for level in (mat.T_SINTER, mat.T_SOFTEN):
+        exact = th.time_to_reach(level - th.T_INITIAL, q, M.k, M.rho, CP)
+        assert result.first_crossings[level] == pytest.approx(exact, rel=0.005)
+        assert result.first_crossings[level] not in result.t
+
+
+def test_sintering_and_softening_are_distinct_reference_temperatures():
+    assert mat.T_SINTER - th.C2K == pytest.approx(1094.0)
+    assert mat.T_SOFTEN - th.C2K == pytest.approx(1131.0)
+    plume = th.zone(1.3)
+    baseline = th.check(M, 0.05, plume)
+    dense = th.check(mat.Material(0.014), 0.05, plume)
+    assert dense.T_surface_max < mat.T_SINTER < baseline.T_surface_max < mat.T_SOFTEN
+    assert not dense.reaches_sinter and np.isnan(dense.time_to_sinter)
+    assert baseline.reaches_sinter and not baseline.reaches_softening
+    assert baseline.time_to_sinter == pytest.approx(5.249, abs=0.01)
+    assert 0.0 < baseline.sinter_depth < 1e-4
+    assert np.isnan(baseline.time_to_soften) and baseline.softening_depth == 0
+
+
+def test_variable_heat_capacity_ramp_and_thermal_response():
+    temperatures = np.array([250, 400, 700, 1000, 1500])
+    ratios = th._hot_cp(temperatures, 1.2) / mat.specific_heat(temperatures)
+    assert ratios == pytest.approx([1, 1, 1.1, 1.2, 1.2])
+    pl = th.zone(1.3)
+    a, b = (th.solve_1d(M, 0.05, pl, 10.0, hot_factor=f) for f in (1.0, 1.2))
+    assert a.surface[-1] > b.surface[-1]
+    assert a.first_crossings[mat.T_SINTER] < b.first_crossings[mat.T_SINTER]
+
+
+def test_variable_heat_capacity_conserves_enthalpy():
+    """Integrate cp(T) independently over each cell's temperature change."""
+    q, duration = 5e5, 10.0
+    v = th.solve_1d(M, 0.05, None, duration, ground=False, radiate=False, q_const=q, hot_factor=1.2)
+    assert v.T[-1, 0] > 1000
+
+    def enthalpy(T):
+        return quad(lambda u: th._hot_cp(u, 1.2), th.T_INITIAL, T, points=[400, 1000])[0]
+
+    stored = M.rho * sum(enthalpy(T) * dz for T, dz in zip(v.T[-1], v.dz))
+    assert stored == pytest.approx(q * duration, rel=1e-4)
+
+
+def test_graded_grid_free_expansion_and_thermal_equilibrium():
+    res = th.solve_1d(M, 0.05, th.zone(1.7), 70.0)
+    n = res.n_paver
+    z, dz = res.z[:n], res.dz[:n]
+
+    def stress(dT):
+        return th.free_plate_stress(z, dz, dT, res.thickness, M.E_high, M.alpha, M.nu)
+
+    assert np.max(abs(stress(100.0 + 8000.0 * z))) < 1e-6
+    s = stress(res.T[:, :n] - th.T_INITIAL)
+    assert np.max(abs(s @ dz)) < 1e-6                    # N/m
+    assert np.max(abs(s @ (dz * (z - 0.025)))) < 1e-8  # Nm/m
+
+
+def test_corner_interpolation_uses_requested_physical_point():
+    x, z = np.array([1.0, 2.8, 3.3]) * 1e-3, np.array([0.8, 2.7, 3.4]) * 1e-3
+    X, Z = np.meshgrid(x, z, indexing="ij")
+    r = th.Result2D(np.array([10.0]), x, z, (800 - 10000 * X - 30000 * Z)[None, :, :])
+    assert r.temperature(0.003, 0.003) == pytest.approx(680.0)
+    with pytest.raises(ValueError):
+        r.temperature(0.03, 0.003)
+
+
+def test_corner_cooling_retains_pulse_endpoint_once():
+    plume = th.zone(1.7, duration=2.0)
+    kw = dict(first=1e-4, growth=1.18, n_out=4)
+    pulse = th.solve_2d(M, plume, 2.0, **kw)
+    full = th.solve_2d(M, plume, 7.0, **kw)
+    assert np.all(np.diff(full.t) > 0) and full.t[3] == 2.0
+    assert full.T[3] == pytest.approx(pulse.T[-1], abs=1e-8)
+    assert full.T[-1, 0, 0] < full.T[3, 0, 0]

@@ -15,11 +15,11 @@ MATERIAL
 
 [Caprio2020] Caprio L., Demir A.G., Previtali B., Colosimo B.M. (2020). Determining the feasible conditions for processing lunar regolith simulant via laser powder bed fusion. Additive Manufacturing 32, 101029. doi:10.1016/j.addma.2019.101029. (via Azami2024)
 
-[Carter2023] Carter et al. (2023). Solar powder bed fusion of CSM-LHT-1. Space Resources Roundtable. (via Azami2024)
+[Carter2023] Carter A., Brewer A.T., Southard T. (2023). Solar additive manufacturing with lunar regolith. XXIII Space Resources Roundtable. (via Azami2024, ref. 146)
 
 [Fateri2019] Fateri M., Sottong R., Kolbe M., Gamer J., Sperl M., Cowley A. (2019). Thermal properties of processed lunar regolith simulant. International Journal of Applied Ceramic Technology 16(6), 2419-2428. doi:10.1111/ijac.13267.
 
-[Gaier] Gaier J.R., Street K.W., Gustafson R.J. Measurement of the solar absorptance and thermal emittance of lunar simulants. NASA NTRS 20100025839.
+[Gaier] Gaier J.R., Street K.W., Gustafson R.J. (2010). Measurement of the solar absorptance and thermal emittance of lunar simulants. NASA NTRS 20100025839.
 
 [Gines2023a] Gines-Palomares J.-C., Fateri M., Kalhofer E., Schubert T., Meyer L., Kolsch N., Brandic Lipinska M., Davenport R., Imhof B., Waclavicek R., Sperl M., Makaya A., Gunster J. (2023). Laser melting manufacturing of large elements of lunar regolith simulant for paving on the Moon. Scientific Reports 13, 15593. doi:10.1038/s41598-023-42008-1.
 
@@ -42,7 +42,7 @@ MATERIAL
 
 LOADS, PLUME AND GROUND
 
-[Ali2026] Ali R.M., Slagle A.C., Mordasiewicz A., Orphee J., McDonough P.J. (2026). Apollo 11 Lunar Module touchdown dynamics reconstruction. AAS-26-167. NASA NTRS 20260001760.
+[Ali2026] Ali R.M., Slagle A.C., Mordasiewicz A., Orphee J., McDonough P.J. (2026). Apollo 11 Lunar Module Touchdown Dynamics Reconstruction Verification and Validation for Human Landing Systems. AAS-26-167. NASA NTRS 20260001760.
 
 [Dyskin2001] Dyskin A.V., Estrin Y., Kanel-Belov A.J., Pasternak E. (2001). A new concept in design of materials and structures: assemblies of interlocked tetrahedron-shaped elements. Scripta Materialia 44, 2689-2694. doi:10.1016/S1359-6462(01)00968-X.
 
@@ -62,7 +62,7 @@ LOADS, PLUME AND GROUND
 
 [Mishra2021] Mishra S.K., Prasad K.D., Nath P., Agarwal D., Kumar S.S., Bhardwaj A. (2021). Effect of lunar landing on its surface, surrounding environment and hardware: a numerical perspective. Planetary and Space Science 211, 105398. (via Mount2025)
 
-[Mount2025] Mount E.M., Hollister M., McNichol C., Dyke S.J., Ramirez J., Sharma A., Bobet A. (2025). Lunar landing and launching pad design considerations using ISRU materials. Acta Astronautica. doi:10.1016/j.actaastro.2025.11.071. Plume heat flux and pressure, 50t lander load case, subgrade modulus.
+[Mount2025] Mount E.M., Hollister M., McNichol C., Dyke S.J., Ramirez J., Sharma A., Bobet A. (2025). Lunar landing and launching pad design considerations using ISRU materials. Acta Astronautica. doi:10.1016/j.actaastro.2025.11.071. NASA NTRS 20250011152 (2 December 2025). Tables 2, 4 and 5 and Section 3.5.
 
 [Mueller2021] Mueller R.P., Gelino N.J., Sibille L., Dixon K.L., Vu B.T., Kuhns M. (2021). Large vehicle lunar landing surface interaction and in-situ resource based risk mitigation: landing and launch pads. AIAA ASCEND 2021. NASA NTRS 20210022503.
 
