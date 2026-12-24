@@ -1,8 +1,8 @@
 <a name="model"></a>
 
-[![Lunar regolith pavers. Click to interact with two plates bending under the same changing pressure.](docs/bending.gif)](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation)
+[![Interactive model of two lunar regolith pavers bending under the same pressure.](docs/bending.gif)](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation)
 
-**[Open the interactive model](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation)** to rotate both plates and compare stress at the same point. No download needed.
+The [interactive model](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation) lets you rotate both plates and compare stresses at the same point.
 
 # Lunar regolith pavers
 
