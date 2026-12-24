@@ -4,15 +4,15 @@
 
 Two pavers bridge the same 200 mm gap. Each transfers about 72% of its load to its neighbours. The plate supported along two opposite edges develops nearly twice the bending stress of the plate supported along all four.
 
-[Read the paper (PDF)](Technical_Note_Regolith_Pavers.pdf) · [Interactive model (HTML)](docs/index.html) · [Still image](docs/comparison.png) · [LaTeX source](paper/Technical_Note_Regolith_Pavers.tex)
+[Read the paper (PDF)](Technical_Note_Regolith_Pavers.pdf) · [Open the interactive model](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation) · [Still image](docs/comparison.png) · [LaTeX source](paper/Technical_Note_Regolith_Pavers.tex)
 
-![Bending of two 50 mm plates over identical gaps as pressure falls and rises. Both views turn together with element D1 selected.](docs/bending.gif)
+[![Open the interactive deformation model. Two 50 mm pavers bend under the same changing pressure.](docs/bending.gif)](https://rana1231-rgb.github.io/lunar-regolith-pavers/#deformation)
 
 *The shapes magnify bending 4,500 times after removing settlement and tilt. Colour gives the larger absolute principal stress at each element centre. The animation moves through static pressure steps. It cannot predict landing dynamics.*
 
 ## Try the model
 
-Download [index.html](docs/index.html) using GitHub’s **Download raw file** button and open it in a browser. The geometry, finite element fields, temperature histories and fonts are embedded. Download the whole project to use the adjacent paper and data links offline.
+Click the animation to open the deformation view in your browser. No download is needed. For offline use, open `docs/index.html` from a local copy of the project.
 
 - **Interlocking joints** lets you turn and assemble four shapes, change porosity and compare two footpad pressures.
 - **Deformation** compares two 50 mm pavers at 20% porosity. Drag either plate to rotate both. Hover over an element to compare it on both plates, or click or tap to pin it. The same element stays selected through replay and in the stress map. **Turn 90°** changes which edges carry load in the one-way model.
